@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { Camera, CameraOff, ScanLine, SwitchCamera } from "lucide-react";
+import { Camera, CameraOff, ScanLine, SwitchCamera } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 const REAR_CAMERA = /back|rear|environment|world|外向|后置/i;

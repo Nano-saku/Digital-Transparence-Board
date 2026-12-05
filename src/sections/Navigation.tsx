@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, LayoutDashboard, LogIn, LogOut, Menu as MenuIcon, Moon, Sun, X } from "lucide-react";
+import { ChevronDown, LayoutDashboard, LogIn, LogOut, Menu as MenuIcon, Moon, Sun, X } from "@/components/icons";
 import type { UserRole, ViewState } from "@/types";
 import { ROLE_LABEL, VIEW_ROLES } from "@/lib/roles";
 import { liquidGlass } from "@/lib/liquidGlass";

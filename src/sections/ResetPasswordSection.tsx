@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { KeyRound } from "lucide-react";
+import { KeyRound } from "@/components/icons";
 import { toast } from "sonner";
 import Field from "@/components/ui/Field";
 import AuthLayout, { PasswordInput } from "./AuthLayout";

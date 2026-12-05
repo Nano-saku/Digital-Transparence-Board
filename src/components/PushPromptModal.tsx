@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BellRing } from "lucide-react";
+import { BellRing } from "@/components/icons";
 import { toast } from "sonner";
 import Modal from "@/components/ui/Modal";
 import {

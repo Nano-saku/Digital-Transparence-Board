@@ -1,4 +1,4 @@
-import { ClipboardCheck, Moon, Sun, Sunrise, UserCheck, UserX, type LucideIcon } from "lucide-react";
+import { ClipboardCheck, Moon, Sun, Sunrise, UserCheck, UserX, type LucideIcon } from "@/components/icons";
 import type { AttendanceRecord, EventSession } from "@/types";
 
 export type Status = AttendanceRecord["status"];

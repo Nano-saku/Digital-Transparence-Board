@@ -1,4 +1,4 @@
-import { HeartHandshake, ShieldCheck } from "lucide-react";
+import { HeartHandshake, ShieldCheck } from "@/components/icons";
 import { toast } from "sonner";
 import type { LscOfficer, Student, UserRole } from "@/types";
 import { eventVolunteersService, eventsService, formatLscPositions } from "@/services/db";

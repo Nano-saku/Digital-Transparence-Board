@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, Download, ExternalLink, FileCode2, FileImage, Receipt } from "lucide-react";
+import { ChevronDown, Download, ExternalLink, FileCode2, FileImage, Receipt } from "@/components/icons";
 import { toast } from "sonner";
 import Modal from "@/components/ui/Modal";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/Menu";

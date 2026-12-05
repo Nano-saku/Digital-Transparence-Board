@@ -159,7 +159,9 @@
    popovers: denser, refracted at the rim, readable over anything) and floating chrome (the nav
    pill: Convx/iOS physics). Hover and selection highlights are glass too, never flat grey. */
 :root, [data-theme="dark"] {
-  --ink: 255 255 255; --muted: 208 216 240; --line: 255 255 255;
+  --ink: 255 255 255; --muted: 208 216 240;
+  /* Solid hairline (≈ white at 12% over the glass): every *-line utility, including arbitrary variants, stays subtle. */
+  --line: 58 62 90;
   /* Opaque slates matching the glass: every bg-surface variant (hover:, focus-within:, …) stays readable with white text. */
   --surface: 40 46 82; --surface-2: 52 58 98;
   /* Status tones that read on dark glass. */

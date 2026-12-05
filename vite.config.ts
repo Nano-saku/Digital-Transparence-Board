@@ -47,9 +47,6 @@ export default defineConfig({
           if (id.includes("node_modules/@radix-ui")) {
             return "vendor-radix";
           }
-          if (id.includes("node_modules/lucide-react")) {
-            return "vendor-lucide";
-          }
           // All remaining node_modules → shared vendor chunk
           if (id.includes("node_modules")) {
             return "vendor";

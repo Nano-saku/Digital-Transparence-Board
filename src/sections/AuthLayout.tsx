@@ -1,5 +1,5 @@
 import { useState, type ComponentProps, type ReactNode } from "react";
-import { Eye, EyeOff, History, ShieldCheck, Users, type LucideIcon } from "lucide-react";
+import { Eye, EyeOff, History, ShieldCheck, Users, type LucideIcon } from "@/components/icons";
 
 const TRUST = [
   { icon: ShieldCheck, label: "Every action is logged" },

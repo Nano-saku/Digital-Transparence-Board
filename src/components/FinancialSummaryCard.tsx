@@ -1,5 +1,5 @@
 import { useId, useRef } from "react";
-import { PieChart, TrendingDown, TrendingUp, type LucideIcon } from "lucide-react";
+import { PieChart, TrendingDown, TrendingUp, type LucideIcon } from "@/components/icons";
 import type { Transaction } from "@/types";
 import { cn } from "@/lib/utils";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";

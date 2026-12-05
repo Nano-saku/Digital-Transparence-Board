@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Clock, Download, Edit2, Eye, EyeOff, FileText, FolderOpen, Globe, Lock, Plus, Trash2, UploadCloud, Users } from "lucide-react";
+import { Clock, Download, Edit2, Eye, EyeOff, FileText, FolderOpen, Globe, Lock, Plus, Trash2, UploadCloud, Users } from "@/components/icons";
 import { toast } from "sonner";
 import { studentRequirementFilesService, studentsService } from "@/services/db";
 import type { Student, StudentRequirementFile, UserRole } from "@/types";

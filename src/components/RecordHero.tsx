@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { QrCode } from "lucide-react";
+import { QrCode } from "@/components/icons";
 import type { EventVolunteer, Student, UserRole } from "@/types";
 import { getOrdinalSuffix } from "@/lib/format";
 import { canAccess } from "@/lib/roles";

@@ -1,6 +1,6 @@
 import { useEffect, useState, type ComponentProps } from "react";
 import * as M from "@radix-ui/react-dropdown-menu";
-import { MoreVertical } from "lucide-react";
+import { MoreVertical } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { liquidGlass } from "@/lib/liquidGlass";
 

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { BarChart3 } from "lucide-react";
+import { BarChart3 } from "@/components/icons";
 import type { AttendanceRecord, Event, Student } from "@/types";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";

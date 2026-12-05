@@ -1,5 +1,5 @@
 import { Component, type ReactNode } from "react";
-import { AlertTriangle, RotateCcw } from "lucide-react";
+import { AlertTriangle, RotateCcw } from "@/components/icons";
 
 /** Contains a crash to the current page so the rest of the app keeps working. */
 export default class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {

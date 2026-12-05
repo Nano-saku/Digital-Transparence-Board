@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Download, QrCode } from "lucide-react";
+import { Download, QrCode } from "@/components/icons";
 import { toast } from "sonner";
 import type { Student } from "@/types";
 import { downloadStudentAttendancePass, studentAttendancePassSvg } from "@/lib/qr";

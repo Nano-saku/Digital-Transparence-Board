@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { CalendarClock, Clock } from "lucide-react";
+import { CalendarClock, Clock } from "@/components/icons";
 import type { Event, EventSchedule } from "@/types";
 import { eventsService } from "@/services/db";
 import { useRealtimeSync } from "@/hooks/useRealtimeSync";

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, CalendarDays, Coins, CreditCard, FileUp, ListChecks, Pencil, Receipt, RefreshCw, Scale, Trash2, Wallet } from "lucide-react";
+import { ArrowRight, CalendarDays, Coins, CreditCard, FileUp, ListChecks, Pencil, Receipt, RefreshCw, Scale, Trash2, Wallet } from "@/components/icons";
 import { toast } from "sonner";
 import Page from "@/components/ui/Page";
 import Modal from "@/components/ui/Modal";

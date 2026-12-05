@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { BarChart3, CircleAlert, CircleCheck, LogIn, LogOut, Pencil, QrCode, ShieldAlert, UserCheck, Users, X } from "lucide-react";
+import { BarChart3, CircleAlert, CircleCheck, LogIn, LogOut, Pencil, QrCode, ShieldAlert, UserCheck, Users, X } from "@/components/icons";
 import { toast } from "sonner";
 import { attendanceService, classifyAttendanceError, eventsService, lscOfficersService, studentsService } from "@/services/db";
 import { useLiveData } from "@/hooks/useLiveData";

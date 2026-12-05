@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
+import { X } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { liquidGlass } from "@/lib/liquidGlass";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";

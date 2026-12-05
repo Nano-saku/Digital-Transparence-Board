@@ -1,5 +1,5 @@
 import { useRef, useState, type ChangeEvent } from "react";
-import { ImageUp, Loader2, User } from "lucide-react";
+import { ImageUp, Loader2, User } from "@/components/icons";
 import { toast } from "sonner";
 import { profilePhotoService } from "@/services/db";
 import { cn } from "@/lib/utils";

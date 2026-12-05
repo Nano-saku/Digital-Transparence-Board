@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, Suspense, lazy, type ReactNode } from "react";
 import { toast, Toaster } from "sonner";
-import { ClipboardCheck } from "lucide-react";
+import { ClipboardCheck } from "@/components/icons";
 import type { ViewState, Student, UserRole, Event } from "@/types";
 import {
   eventEvaluationsService,

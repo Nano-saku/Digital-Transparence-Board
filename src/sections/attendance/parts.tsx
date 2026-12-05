@@ -1,5 +1,5 @@
 import type { ChangeEvent, ReactNode } from "react";
-import { CalendarDays, CircleAlert, Clock, CloudSun, LogIn, LogOut, Pencil, Trash2, Users, type LucideIcon } from "lucide-react";
+import { CalendarDays, CircleAlert, Clock, CloudSun, LogIn, LogOut, Pencil, Trash2, Users, type LucideIcon } from "@/components/icons";
 import type { AttendanceRecord, Event, EventSession, Student } from "@/types";
 import { formatDate, formatTime12, splitTime24 } from "@/lib/format";
 import { EVENT_SESSION_LABELS, type EventSessionWindow } from "@/lib/attendance";

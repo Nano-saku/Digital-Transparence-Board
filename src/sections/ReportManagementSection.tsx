@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
-import { CheckCircle, ClipboardCheck, Download, Filter, Receipt, Users, Wallet, XCircle, type LucideIcon } from "lucide-react";
+import { CheckCircle, ClipboardCheck, Download, Filter, Receipt, Users, Wallet, XCircle, type LucideIcon } from "@/components/icons";
 import type { AttendanceRecord, ContributionRecord, Student } from "@/types";
 import { attendanceService, contributionsService, eventsService, lscOfficersService, studentsService } from "@/services/db";
 import { useLiveData } from "@/hooks/useLiveData";

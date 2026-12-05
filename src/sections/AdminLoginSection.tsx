@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ArrowRight, Shield } from "lucide-react";
+import { ArrowRight, Shield } from "@/components/icons";
 import { toast } from "sonner";
 import Field from "@/components/ui/Field";
 import AuthLayout, { PasswordInput } from "./AuthLayout";

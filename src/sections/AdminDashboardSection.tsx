@@ -17,7 +17,7 @@ import {
   TrendingUp,
   UserCog,
   type LucideIcon,
-} from "lucide-react";
+} from "@/components/icons";
 import type { UserRole, ViewState } from "@/types";
 import { eventsService, feedbackService, financialReportingService, studentsService, transactionsService } from "@/services/db";
 import { daysUntil, formatDate, formatPeso, getEarliestScheduledTime, today } from "@/lib/format";

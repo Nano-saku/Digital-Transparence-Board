@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, BadgeCheck, CalendarCheck, Eye, Loader2, ReceiptText, ShieldCheck, UserRound, Wallet } from "lucide-react";
+import { ArrowRight, BadgeCheck, CalendarCheck, Eye, Loader2, ReceiptText, ShieldCheck, UserRound, Wallet } from "@/components/icons";
 import type { Student } from "@/types";
 import { studentsService } from "@/services/db";
 import { cn } from "@/lib/utils";
