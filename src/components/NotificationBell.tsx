@@ -183,7 +183,7 @@ export default function NotificationBell({ onNavigate, isLoggedIn, studentId, tr
           <button className={cn("relative", triggerClassName ?? "btn btn-ghost btn-icon")} aria-label={unread ? `Notifications (${unread} unread)` : "Notifications"}>
             <Bell className="h-[18px] w-[18px]" />
             {unread > 0 && (
-              <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-danger px-1 text-[10px] font-bold leading-none text-white">
+              <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-[#d70015] px-1 text-[10px] font-bold leading-none text-white">
                 {unread > 9 ? "9+" : unread}
               </span>
             )}

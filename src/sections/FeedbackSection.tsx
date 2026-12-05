@@ -92,7 +92,7 @@ export default function FeedbackSection({ defaultTab }: { defaultTab: ViewState 
                 role="tab"
                 aria-selected={active}
                 onClick={() => setTab(key)}
-                className={`btn ${active ? "bg-white text-brand-700 shadow-soft" : "text-white/80 hover:bg-white/10 hover:text-white"}`}
+                className={`btn ${active ? "seg-on" : "text-white/80 hover:bg-white/10 hover:text-white"}`}
               >
                 <Icon className="h-4 w-4" /> {label}
               </button>
@@ -152,7 +152,7 @@ export default function FeedbackSection({ defaultTab }: { defaultTab: ViewState 
               disabled={submitting}
               className="flex w-full items-center gap-3 rounded-2xl border border-line bg-surface-2 p-4 text-left text-sm text-muted"
             >
-              <span className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${form.isAnonymous ? "bg-brand-500" : "bg-line"}`}>
+              <span className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${form.isAnonymous ? "bg-brand-500" : "switch-off"}`}>
                 <span
                   className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${form.isAnonymous ? "translate-x-5" : "translate-x-1"}`}
                 />

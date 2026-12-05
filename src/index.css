@@ -1,7 +1,7 @@
 /* LSynC design system — deep indigo hero, "Sexy Blue" (#007BFF → #B0E0E6)
    brand, white rounded cards and pill controls. Colors are RGB triplets so
    Tailwind opacity modifiers work (e.g. bg-surface/80). */
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -17,8 +17,8 @@
     --ink: 10 16 51;
     --muted: 94 102 136;
     /* Deep enough for small status text on white (>= 4.5:1). */
-    --success: 4 135 76;
-    --warning: 176 92 0;
+    --success: 3 116 64;
+    --warning: 150 78 0;
     --danger: 200 36 30;
   }
   [data-theme="dark"] {
@@ -128,7 +128,7 @@
   .data-table tbody tr:nth-child(n + 4) { animation-delay: 90ms; } .data-table tbody tr:nth-child(n + 5) { animation-delay: 120ms; }
   .data-table tbody tr:nth-child(n + 6) { animation-delay: 150ms; }
 
-  .skeleton { @apply rounded-lg; background: linear-gradient(90deg, rgb(var(--line) / 0.5) 0%, rgb(var(--line)) 50%, rgb(var(--line) / 0.5) 100%); background-size: 200% 100%; animation: shimmer 1.4s ease-in-out infinite; }
+  .skeleton { @apply rounded-lg; background: linear-gradient(90deg, rgb(255 255 255 / 0.05) 0%, rgb(255 255 255 / 0.12) 50%, rgb(255 255 255 / 0.05) 100%); background-size: 200% 100%; animation: shimmer 1.4s ease-in-out infinite; }
 
   /* End states use `none` so finished animations don't create containing blocks for fixed children. */
   /* Page & list entrances: direct children of .stagger rise in sequence. */
@@ -160,7 +160,8 @@
    pill: Convx/iOS physics). Hover and selection highlights are glass too, never flat grey. */
 :root, [data-theme="dark"] {
   --ink: 255 255 255; --muted: 208 216 240; --line: 255 255 255;
-  --surface: 255 255 255; --surface-2: 255 255 255;
+  /* Opaque slates matching the glass: every bg-surface variant (hover:, focus-within:, …) stays readable with white text. */
+  --surface: 40 46 82; --surface-2: 52 58 98;
   /* Status tones that read on dark glass. */
   --success: 74 222 150; --warning: 253 190 70; --danger: 255 128 118;
   --pane: 0.085; --dense: 0.62;
@@ -220,6 +221,9 @@ footer.bg-brand-950 { background: rgb(23 23 23 / 0.5) !important; border-top: 1p
 select.input option { color: #0a1033; background: #fff; }
 /* Dividers and table chrome inside glass. */
 .divide-line > * + *, .border-line { border-color: rgb(255 255 255 / 0.09) !important; }
+/* Solid hairline fills (separators, progress tracks) and the off state of switches. */
+.bg-line { background-color: rgb(255 255 255 / 0.12) !important; }
+.switch-off { background-color: rgb(255 255 255 / 0.22); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
 .data-table th { background: rgb(255 255 255 / 0.04) !important; color: rgb(214 222 245 / 0.8); }
 .data-table td { border-top-color: rgb(255 255 255 / 0.07) !important; }
 /* Even, roomier data padding that lines up with the pane's own edge (p-5 / lg:p-6). */
@@ -239,7 +243,6 @@ select.input option { color: #0a1033; background: #fff; }
 .glass-chrome { background: rgb(23 23 23 / 0.5); border: 1px solid rgb(255 255 255 / 0.12); box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.45); backdrop-filter: blur(3px) saturate(2); -webkit-backdrop-filter: blur(16px) saturate(1.8); color: #fff; }
 .nav-ctl { color: inherit; opacity: 0.8; }
 .nav-ctl:hover { opacity: 1; background: rgb(255 255 255 / 0.12); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12); }
-.nav-active { background: #fff; color: #0a2a9c; box-shadow: 0 1px 3px rgb(0 0 0 / 0.2); }
 .nav-track { border: 1px solid rgb(255 255 255 / 0.14); background: rgb(255 255 255 / 0.08); }
 
 /* Quiet section labels instead of pill badges over every heading. */
@@ -249,7 +252,7 @@ select.input option { color: #0a1033; background: #fff; }
 /* Buttons: the primary is a solid white pill (reads on any glass); secondary is glass. */
 .btn-primary { background: #fff !important; color: #0a2a9c !important; box-shadow: 0 8px 24px -12px rgb(2 6 40 / 0.5); }
 .btn-primary:hover { background: rgb(255 255 255 / 0.9) !important; }
-.btn-primary .btn-orb { background: #1449ff; color: #fff; }
+.btn-primary .btn-orb { background: #0a84ff; color: #fff; }
 .btn-secondary { background: rgb(255 255 255 / 0.1) !important; border-color: rgb(255 255 255 / 0.18) !important; color: #fff !important; }
 .btn-secondary:hover { background: rgb(255 255 255 / 0.16) !important; }
 .btn-ghost:hover { background: rgb(255 255 255 / 0.1) !important; }
@@ -272,13 +275,13 @@ html, * { scrollbar-width: none; }
   :is(.card, .card-brand, .glass-chrome, .glass-dense)::before { display: none; }
   :is(.card, .glass-chrome, .glass-dense, [data-radix-popper-content-wrapper] .card, [role="dialog"].card) {
     background: #fff !important; border: 1px solid rgb(0 0 0 / 0.06) !important; box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 10px 24px -18px rgb(1 4 30 / 0.5) !important;
-    color: rgb(12 14 26); --ink: 12 14 26; --muted: 84 88 108; --line: 226 228 236; --success: 4 135 76; --warning: 176 92 0; --danger: 200 36 30;
+    color: rgb(12 14 26); --ink: 12 14 26; --muted: 84 88 108; --line: 226 228 236; --success: 3 116 64; --warning: 150 78 0; --danger: 200 36 30; --surface: 255 255 255; --surface-2: 241 243 248;
   }
   [data-theme="dark"] :is(.card, .glass-chrome, .glass-dense, [data-radix-popper-content-wrapper] .card, [role="dialog"].card) {
     background: #17181f !important; border-color: rgb(255 255 255 / 0.08) !important;
-    color: rgb(240 241 247); --ink: 240 241 247; --muted: 160 164 184; --line: 46 48 62; --success: 74 222 150; --warning: 253 190 70; --danger: 255 128 118;
+    color: rgb(240 241 247); --ink: 240 241 247; --muted: 160 164 184; --line: 46 48 62; --success: 74 222 150; --warning: 253 190 70; --danger: 255 128 118; --surface: 33 35 46; --surface-2: 44 47 60;
   }
-  .card-brand { background: #1449ff !important; }
+  .card-brand { background: #0a84ff !important; }
   .glass { background: rgb(255 255 255 / 0.14) !important; }
   footer.bg-brand-950 { background: #060a2a !important; }
   .modal-scrim { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgb(2 4 24 / 0.55) !important; }
@@ -291,28 +294,84 @@ html, * { scrollbar-width: none; }
   :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .data-table td { border-top-color: #eef0f4 !important; }
   :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .divide-line > * + * { border-color: #e9ebf1 !important; }
   :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .border-line { border-color: #e9ebf1 !important; }
+  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .bg-line { background-color: #e6e8ee !important; }
+  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .switch-off { background-color: #d5d8e0; box-shadow: none; }
   :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) [role="menuitem"]:hover { background: #f1f3f8 !important; box-shadow: none; }
   :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) [role="menuitem"][data-highlighted] { background: #f1f3f8 !important; box-shadow: none; }
   :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .data-table tbody tr:hover { background: #f1f3f8 !important; box-shadow: none; }
   :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .hover\:bg-surface-2:hover { background: #f1f3f8 !important; box-shadow: none; }
-  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .text-brand-400 { color: #1449ff !important; }
-  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .text-brand-500 { color: #1449ff !important; }
-  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .text-brand-600 { color: #1449ff !important; }
-  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .text-brand-700 { color: #1449ff !important; }
-  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .chip-brand { background: #eaf0ff !important; color: #1449ff !important; }
+  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .text-brand-400 { color: #0062cc !important; }
+  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .text-brand-500 { color: #0062cc !important; }
+  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .text-brand-600 { color: #0062cc !important; }
+  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .text-brand-700 { color: #0062cc !important; }
+  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .chip-brand { background: #eaf0ff !important; color: #0062cc !important; }
   :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .chip-neutral { background: #f1f2f6 !important; color: rgb(84 88 108) !important; }
-  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .icon-tile { background: #eef3ff; border-color: transparent; color: #1449ff; }
-  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .btn-primary { background: #1449ff !important; color: #fff !important; box-shadow: none; }
+  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .icon-tile { background: #eef3ff; border-color: transparent; color: #0062cc; }
+  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .btn-primary { background: #0062cc !important; color: #fff !important; box-shadow: none; }
   :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .btn-secondary { background: #f1f2f6 !important; border-color: transparent !important; color: rgb(12 14 26) !important; }
   :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .btn-ghost:hover { background: #f1f2f6 !important; }
   :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .nav-ctl:hover { background: #f1f2f6 !important; box-shadow: none; }
   :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .eyebrow { color: rgb(84 88 108) !important; }
-  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .nav-active { background: #111421; color: #fff; }
   :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .nav-track { background: #f1f2f6; border-color: transparent; }
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .card, .glass-dense, [data-radix-popper-content-wrapper] .card, [role="dialog"].card, .glass-chrome, .card-brand, footer.bg-brand-950 { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgb(14 20 64) !important; }
+}
+
+/* ───────────────────────── macOS design language ─────────────────────────
+   System font (SF Pro / Inter), macOS radii (windows 14px, controls 8px), the system accent
+   blue, segmented controls with a raised thumb, menus with a blue selection, the blue focus
+   ring, semibold-not-heavy headings. */
+:root { --accent: 10 132 255; }
+body { font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; letter-spacing: -0.006em; }
+h1, h2, h3, h4 { letter-spacing: -0.022em; }
+.font-extrabold { font-weight: 700 !important; }
+:focus-visible { outline: 3px solid rgb(var(--accent) / 0.55) !important; outline-offset: 1px; }
+input[type="checkbox"], input[type="radio"], progress { accent-color: rgb(var(--accent)); }
+/* Search-bar segments: the rounded segment carries the focus ring, not the bare input inside it. */
+.seg-field input:focus-visible { outline: none !important; }
+.seg-field:focus-within { box-shadow: 0 0 0 3px rgb(var(--accent) / 0.5); }
+
+/* Windows and panes. */
+.card, .card-brand, [role="dialog"].card { border-radius: 14px !important; }
+.card-brand { background: linear-gradient(180deg, rgb(56 156 255 / 0.62), rgb(10 132 255 / 0.55)) !important; }
+
+/* Push buttons: rounded rectangles; the default (primary) button is filled system blue. */
+.btn { border-radius: 8px; }
+.btn-lg { border-radius: 10px; }
+.btn-primary, .card .btn-primary { background: linear-gradient(180deg, #1f86f5, #0068dc) !important; color: #fff !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 1px 2px rgb(0 0 0 / 0.3) !important; }
+.btn-primary:hover { background: linear-gradient(180deg, #2b8ffa, #0a72e8) !important; }
+.btn-primary:active { background: #0060cc !important; }
+.btn-orb { display: none; }
+.btn-secondary { background: rgb(255 255 255 / 0.12) !important; border: 1px solid rgb(255 255 255 / 0.1) !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 1px 1px rgb(0 0 0 / 0.2); }
+.input { border-radius: 8px; }
+textarea.input { border-radius: 10px; }
+
+/* Segmented controls (nav links, tab bars): an inset track and a raised translucent thumb. */
+.nav-track, [role="tablist"].glass { border-radius: 10px !important; padding: 2px !important; background: rgb(255 255 255 / 0.08) !important; border: 1px solid rgb(255 255 255 / 0.08) !important; }
+.nav-track > *, [role="tablist"].glass > * { border-radius: 8px !important; }
+.seg-on, .nav-active { background: rgb(255 255 255 / 0.22) !important; color: #fff !important; box-shadow: 0 1px 2px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.12) !important; }
+/* Sidebar-style lists (e.g. the feature explorer): blue selection like the Finder sidebar. */
+.bg-\[\#0064d2\].text-white { border-radius: 8px; }
+
+/* Menus and popovers: compact, 10px radius, blue selection with white text. */
+[data-radix-popper-content-wrapper] .card { border-radius: 10px !important; padding: 5px !important; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.6), 0 18px 48px -12px rgb(0 0 0 / 0.6) !important; }
+[data-radix-popper-content-wrapper] .card.p-0 { padding: 0 !important; }
+[role="menuitem"] { border-radius: 5px !important; }
+[role="menuitem"]:is(:hover, [data-highlighted]) { background: #0064d2 !important; color: #fff !important; box-shadow: none !important; }
+[role="menuitem"]:is(:hover, [data-highlighted]) svg { color: #fff !important; }
+
+/* The floating nav reads as a macOS toolbar. */
+.glass-chrome { border-radius: 16px !important; }
+
+/* Phones: the light build keeps macOS shapes on solid surfaces. */
+@media (max-width: 767px) {
+  .grid > * { min-width: 0; } /* single-column grids never grow wider than the screen */
+  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) :is(.seg-on, .nav-active) { background: #fff !important; color: rgb(12 14 26) !important; box-shadow: 0 1px 2px rgb(0 0 0 / 0.15), 0 0 0 0.5px rgb(0 0 0 / 0.06) !important; }
+  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) :is(.nav-track, [role="tablist"].glass) { background: #eceef3 !important; border-color: transparent !important; }
+  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .btn-secondary { background: #fff !important; border: 1px solid #d9dce4 !important; box-shadow: 0 1px 1px rgb(0 0 0 / 0.05) !important; color: rgb(12 14 26) !important; }
+  :root:not([data-theme="dark"]) :is(.card, .glass-chrome, .glass-dense) .skeleton { background: linear-gradient(90deg, #eef0f4 0%, #e3e6ec 50%, #eef0f4 100%); background-size: 200% 100%; }
 }
 
 /* ───────────────────────── Motion graphics ─────────────────────────

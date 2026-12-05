@@ -237,7 +237,7 @@ export default function TransparencyBoardSection({ adminMode = false, onBack, on
               <div className="border-b border-line p-5 lg:border-b-0 lg:border-r">
                 <p className="text-xs font-semibold text-muted">Remaining budget</p>
                 <p className="mt-2 text-4xl font-extrabold tabular-nums tracking-tight text-ink">{formatPeso(summary.remainingBudget)}</p>
-                <SpentBar className="mt-4 h-1.5 bg-surface-2" fill="bg-[#1449ff]" caption="text-muted" percent={pct(summary.totalFundsSpent, summary.totalFundsCollected)} />
+                <SpentBar className="mt-4 h-1.5 bg-surface-2" fill="bg-[#0a84ff]" caption="text-muted" percent={pct(summary.totalFundsSpent, summary.totalFundsCollected)} />
               </div>
               <div className="grid grid-cols-3 lg:col-span-3 [&>*+*]:border-l [&>*+*]:border-line">
                 <Figure label="Collected" value={formatPeso(summary.totalFundsCollected)} />
@@ -296,7 +296,7 @@ export default function TransparencyBoardSection({ adminMode = false, onBack, on
             <section className="card-brand flex flex-col items-start gap-5 p-8 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="text-2xl font-extrabold">Have a question about the numbers?</h2>
-                <p className="mt-1 text-sm text-white/75">Ask the council directly — every inquiry is answered by an officer.</p>
+                <p className="mt-1 text-sm text-white/90">Ask the council directly — every inquiry is answered by an officer.</p>
               </div>
               <button onClick={() => onNavigate("inquiry")} className="btn btn-light btn-lg">
                 <MessageCircle className="h-4 w-4" /> Submit inquiry

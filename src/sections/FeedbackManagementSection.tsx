@@ -148,7 +148,7 @@ function FilterPills<V extends string>({ value, onChange, all, options }: { valu
           <button key={v || "all"} onClick={() => onChange(v)} aria-pressed={active} className={`btn btn-sm ${active ? "btn-primary" : "btn-ghost"}`}>
             {Icon && <Icon className="h-3.5 w-3.5" />}
             {label}
-            <span className={`rounded-full px-1.5 text-[11px] ${active ? "bg-white/20" : "bg-surface-2"}`}>{count}</span>
+            <span className={`rounded-full px-1.5 text-[11px] font-bold ${active ? "bg-black/25" : "bg-surface-2"}`}>{count}</span>
           </button>
         );
       })}

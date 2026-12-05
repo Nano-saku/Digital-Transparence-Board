@@ -264,7 +264,7 @@ export default function EventManagementSection({ onBack, role }: EventManagement
       }
     >
       {loading ? (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 6 }, (_, i) => (
             <Skeleton key={i} className="h-72 rounded-3xl" />
           ))}
@@ -279,7 +279,7 @@ export default function EventManagementSection({ onBack, role }: EventManagement
           />
         </div>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {sortedEvents.map((event) => (
             <EventCard
               key={event.id}
@@ -520,7 +520,7 @@ function Toggle({ label, hint, checked, onChange }: { label: string; hint: strin
         <span className="block text-sm font-semibold text-ink">{label}</span>
         <span className="block text-xs text-muted">{hint}</span>
       </span>
-      <span className={cn("relative h-6 w-10 shrink-0 rounded-full transition-colors", checked ? "bg-brand-500" : "bg-line")}>
+      <span className={cn("relative h-6 w-10 shrink-0 rounded-full transition-colors", checked ? "bg-brand-500" : "switch-off")}>
         <span className={cn("absolute top-1 h-4 w-4 rounded-full bg-white shadow transition-transform", checked ? "translate-x-5" : "translate-x-1")} />
       </span>
     </button>
@@ -534,7 +534,7 @@ function EventCard({ event, expected, collected, actions }: { event: Event; expe
   const pct = expected > 0 ? Math.min(100, Math.round((collected / expected) * 100)) : 0;
 
   return (
-    <article className="card card-hover flex flex-col p-5">
+    <article className="card card-hover flex min-w-0 flex-col p-5">
       <div className="flex items-start gap-4">
         <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand-500/10 text-center leading-none text-brand-600">
           {date ? (
@@ -560,8 +560,8 @@ function EventCard({ event, expected, collected, actions }: { event: Event; expe
       <dl className="mt-5 space-y-2.5 text-sm">
         {!event.isNoContribution && (
           <div className="flex items-center justify-between gap-3">
-            <dt className="text-muted">Contribution deadline</dt>
-            <dd className="flex items-center gap-1.5 text-right text-ink">
+            <dt className="shrink-0 text-muted">Contribution deadline</dt>
+            <dd className="flex min-w-0 flex-wrap items-center justify-end gap-1.5 text-right text-ink">
               {deadline ? (
                 <>
                   {formatDate(event.contributionDeadline!)} <span className={cn("chip", deadline.tone)}>{deadline.label}</span>
@@ -573,15 +573,16 @@ function EventCard({ event, expected, collected, actions }: { event: Event; expe
           </div>
         )}
         <div className="flex items-start justify-between gap-3">
-          <dt className="text-muted">Sessions</dt>
-          <dd className="space-y-1 text-right">
+          <dt className="shrink-0 text-muted">Sessions</dt>
+          <dd className="min-w-0 space-y-1 text-right">
             {event.isNonConducting ? (
               <span className="text-muted">No attendance required</span>
             ) : event.schedules?.length ? (
               event.schedules.map((s) => {
+                if (!SESSIONS[s.period]) return null; // skip malformed rows instead of crashing the page
                 const { label, icon: Icon } = SESSIONS[s.period];
                 return (
-                  <p key={s.period} className="flex items-center justify-end gap-1.5 whitespace-nowrap text-ink">
+                  <p key={s.period} className="flex flex-wrap items-center justify-end gap-x-1.5 text-ink">
                     <Icon className="h-3.5 w-3.5 text-brand-500" aria-label={label} />
                     {s.timeIn || s.timeOut ? formatTimeRange(s.timeIn, s.timeOut) : <span className="text-muted">{label} · time not set</span>}
                   </p>
@@ -600,12 +601,12 @@ function EventCard({ event, expected, collected, actions }: { event: Event; expe
             <p className="text-center text-xs text-muted">No contribution required — excluded from collection tracking.</p>
           ) : (
             <>
-              <div className="flex items-end justify-between gap-3">
-                <div>
+              <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+                <div className="min-w-0">
                   <p className="text-xs text-muted">Collected</p>
                   <p className="text-lg font-extrabold text-ink">{formatPeso(collected)}</p>
                 </div>
-                <div className="text-right">
+                <div className="min-w-0 text-right">
                   <p className="text-xs text-muted">{formatPeso(event.allocationAmount)} / student</p>
                   <p className="text-xs font-semibold text-muted">of {formatPeso(expected)} expected</p>
                 </div>

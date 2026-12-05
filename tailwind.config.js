@@ -33,7 +33,8 @@ module.exports = {
         danger: token("danger"),
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+        // macOS: SF Pro where available (Apple devices), Inter as the closest web stand-in elsewhere.
+        sans: ["-apple-system", "BlinkMacSystemFont", '"SF Pro Text"', '"Inter"', '"Segoe UI"', "system-ui", "sans-serif"],
       },
       borderRadius: { "4xl": "2rem" },
       boxShadow: {
