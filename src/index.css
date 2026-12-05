@@ -352,6 +352,12 @@ input[type="checkbox"], input[type="radio"], progress { accent-color: rgb(var(--
 /* Lookup lists (landing name search, contribution student picker) sit inside a glass panel, where a nested backdrop blur can't reach the page,
    so on desktop it is opaque instead (phones already use solid surfaces). */
 @media (min-width: 768px) { .lookup-menu { background: rgb(20 22 32) !important; } }
+/* The landing search bar keeps concentric corners: a pill bar with pill fields and a pill button on desktop,
+   24px card / 16px fields on phones (24 - 8px padding); its dropdown is 18px with 12px rows (18 - 6). */
+.search-bar.card { border-radius: 24px !important; }
+.search-bar .btn { border-radius: 16px; }
+@media (min-width: 640px) { .search-bar.card, .search-bar .btn { border-radius: 9999px !important; } }
+.lookup-menu { border-radius: 18px !important; }
 /* Source-list sidebars (feature explorer): a faint tint, like a Finder sidebar. */
 .sidebar { background: rgb(255 255 255 / 0.04); }
 textarea.input { border-radius: 10px; }
