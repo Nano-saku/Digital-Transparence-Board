@@ -109,7 +109,7 @@ export default function LandingSection({ onSearch, onViewTransparency, searching
           </p>
 
           {/* Student lookup */}
-          <form onSubmit={submit} className="hero-intro card mx-auto mt-10 grid max-w-3xl gap-1 p-2 text-left shadow-lift sm:grid-cols-[1fr_1fr_auto] sm:items-center sm:rounded-full">
+          <form onSubmit={submit} className="hero-intro card relative z-30 mx-auto mt-10 grid max-w-3xl gap-1 p-2 text-left shadow-lift sm:grid-cols-[1fr_1fr_auto] sm:items-center sm:rounded-full">
             <div className="relative">
               <Segment id="lookup-name" label="Student name">
                 <input
@@ -126,7 +126,7 @@ export default function LandingSection({ onSearch, onViewTransparency, searching
                 />
               </Segment>
               {open && (
-                <div className="card absolute inset-x-0 top-full z-20 mt-2 overflow-hidden p-1.5 shadow-lift">
+                <div className="lookup-menu glass-dense absolute inset-x-0 top-full z-20 mt-2 max-h-72 overflow-y-auto rounded-xl p-1.5 shadow-lift" data-lenis-prevent>
                   {loading ? (
                     <p className="flex items-center gap-2 px-3 py-2.5 text-sm text-muted">
                       <Loader2 className="h-4 w-4 animate-spin" /> Searching students…
@@ -140,7 +140,7 @@ export default function LandingSection({ onSearch, onViewTransparency, searching
                           e.preventDefault(); // keep focus so blur doesn't close before the pick
                           pick(s);
                         }}
-                        className="block w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-surface-2"
+                        className="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-surface-2"
                       >
                         {s.name}
                       </button>

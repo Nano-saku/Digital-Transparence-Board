@@ -180,7 +180,7 @@ body { background: #0a1680; }
 /* Rim light shared by every pane: a hairline that catches light at the top-left and drifts slowly. */
 @property --rim { syntax: "<angle>"; inherits: false; initial-value: 45deg; }
 @keyframes rim-drift { from { --rim: 25deg; } to { --rim: 65deg; } }
-:is(.card, .card-brand, .glass, .glass-chrome, .glass-dense) { position: relative; isolation: isolate; }
+:where(.card, .card-brand, .glass, .glass-chrome, .glass-dense) { position: relative; isolation: isolate; } /* zero specificity: absolute/fixed/sticky utilities still win */
 :is(.card, .card-brand, .glass-chrome, .glass-dense)::before {
   content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; padding: 1px; pointer-events: none;
   background: linear-gradient(var(--rim), rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.08) 35%, rgb(255 255 255 / 0.04) 65%, rgb(255 255 255 / 0.26));
@@ -349,6 +349,9 @@ input[type="checkbox"], input[type="radio"], progress { accent-color: rgb(var(--
 .input { border-radius: 8px; }
 /* One focus ring, macOS style: the accent border plus a soft accent halo (no outline on top). */
 .input:focus-visible, .input:focus { outline: none !important; border-color: rgb(var(--accent)) !important; box-shadow: 0 0 0 3px rgb(var(--accent) / 0.4) !important; }
+/* Lookup lists (landing name search, contribution student picker) sit inside a glass panel, where a nested backdrop blur can't reach the page,
+   so on desktop it is opaque instead (phones already use solid surfaces). */
+@media (min-width: 768px) { .lookup-menu { background: rgb(20 22 32) !important; } }
 /* Source-list sidebars (feature explorer): a faint tint, like a Finder sidebar. */
 .sidebar { background: rgb(255 255 255 / 0.04); }
 textarea.input { border-radius: 10px; }

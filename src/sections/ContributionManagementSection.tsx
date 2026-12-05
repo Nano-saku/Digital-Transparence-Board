@@ -840,7 +840,7 @@ function RecordPaymentModal({ students, events, saving, onClose, onSubmit }: Rec
             />
           </Field>
           {matches.length > 0 && (
-            <ul data-lenis-prevent className="card absolute z-10 mt-1 max-h-56 w-full overflow-y-auto p-1.5 shadow-lift">
+            <ul data-lenis-prevent className="lookup-menu card absolute z-10 mt-1 max-h-56 w-full overflow-y-auto p-1.5 shadow-lift">
               {matches.map((s) => (
                 <li key={s.id}>
                   <button
