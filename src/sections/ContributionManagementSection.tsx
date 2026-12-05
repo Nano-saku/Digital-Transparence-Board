@@ -62,6 +62,9 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
 const collectsContribution = (event: Event) => event.allocationAmount > 0 && !event.isNoContribution;
 const errorMessage = (error: unknown) => (error instanceof Error ? error.message : ((error as { message?: string } | null)?.message ?? String(error)));
 
+/** Peso amount in whole centavos, so float sums compare exactly. */
+const cents = (amount: number) => Math.round(amount * 100);
+
 /** Rejects non-positive payments and payments above the remaining balance. */
 function paymentAmountError(amount: number, record: Pick<ContributionRecord, "requiredAmount" | "amountPaid">) {
   if (!Number.isFinite(amount) || amount <= 0) return "Payment amount must be greater than zero.";
@@ -325,6 +328,80 @@ export default function ContributionManagementSection({ onBack, role, staffName 
   };
 
   // ---- Edit -----------------------------------------------------------------
+  /**
+   * Bring the payment row in line with an edited contribution: same student/event (moved with the
+   * record), the new cumulative amount, a correction entry in the installment history so the history
+   * still adds up, and a re-issued receipt under the same OR number (or the stale receipt dropped when
+   * this officer can't issue receipts). Nothing paid any more -> the payment row is removed.
+   * Returns whether a fresh receipt was attached.
+   */
+  const syncPaymentWithEdit = async (
+    previous: ContributionRecord,
+    next: { student: Student; event: Event; requiredAmount: number; amountPaid: number; remainingBalance: number },
+  ): Promise<boolean> => {
+    const { student, event, requiredAmount, amountPaid, remainingBalance } = next;
+    const existing = await paymentsService.getByStudentAndEvent(previous.studentId, previous.eventId);
+    const moved = previous.studentId !== student.id || previous.eventId !== event.id;
+
+    if (amountPaid <= 0) {
+      if (existing) await paymentsService.deleteForPair(previous.studentId, previous.eventId);
+      return false;
+    }
+    const unchanged =
+      existing && !moved && cents(existing.amount) === cents(amountPaid) && previous.requiredAmount === requiredAmount && existing.eventName === event.name;
+    if (unchanged) return false;
+
+    const date = today();
+    const status: PaymentItem["status"] = remainingBalance <= 0 ? "Fully Paid" : "Partial";
+    const history = existing?.paymentItems ?? [];
+    const correction = (cents(amountPaid) - history.reduce((sum, item) => sum + cents(item.amount), 0)) / 100;
+    const paymentItems: PaymentItem[] = correction !== 0 ? [...history, { amount: correction, date, status }] : history;
+
+    let orNumber = existing?.orNumber;
+    let receiptUrl: string | undefined;
+    if (canIssueReceipts) {
+      try {
+        orNumber ??= await officialReceiptNumber();
+        receiptUrl = await autoCreateReceipt({
+          tag: "PAYMENT",
+          receiptNumber: orNumber,
+          issuedTo: student.name,
+          eventName: event.name,
+          description: `Payment for ${event.name} (corrected)`,
+          amount: amountPaid,
+          type: "income",
+          date,
+          recordedBy,
+          requiredAmount,
+          remainingBalance,
+          statusLabel: status,
+          paymentItems,
+        });
+      } catch (receiptError) {
+        console.warn("Receipt regeneration failed:", receiptError);
+      }
+    }
+
+    // A record moved onto a pair that has no contribution can only meet orphaned payment rows there.
+    if (moved) await paymentsService.deleteForPair(student.id, event.id);
+    const record = {
+      studentId: student.id,
+      studentName: student.name,
+      eventId: event.id,
+      eventName: event.name,
+      contributionId: previous.id,
+      amount: amountPaid,
+      date: existing?.date ?? date,
+      recordedBy,
+      receiptUrl,
+      orNumber,
+      paymentItems,
+    };
+    const saved = existing ? await paymentsService.update(existing.id, record) : await paymentsService.upsertForStudentAndEvent(record);
+    if (!receiptUrl && saved.receiptUrl) await paymentsService.clearReceipt(saved.id);
+    return Boolean(receiptUrl);
+  };
+
   const saveEdit = async (e: FormEvent) => {
     e.preventDefault();
     if (!editing) return;
@@ -344,15 +421,19 @@ export default function ContributionManagementSection({ onBack, role, staffName 
           toast.error(`${student.name} already has a contribution record for ${event.name}.`);
           return;
         }
+        const remainingBalance = Math.max(0, requiredAmount - amountPaid);
         await contributionsService.update(editing.record.id, {
           studentId,
           eventId,
           eventName: event.name,
           requiredAmount,
           amountPaid,
-          remainingBalance: Math.max(0, requiredAmount - amountPaid),
+          remainingBalance,
         });
-        toast.success("Contribution updated successfully");
+        // Keep the payment row (receipt, installment history, logs, collected totals) in step with the edit,
+        // otherwise the student's record and receipt keep showing the old amount.
+        const receiptIssued = await syncPaymentWithEdit(editing.record, { student, event, requiredAmount, amountPaid, remainingBalance });
+        toast.success(receiptIssued ? "Contribution updated and its receipt re-issued" : "Contribution updated successfully");
         setEditing(null);
         await reload();
       },
@@ -365,6 +446,10 @@ export default function ContributionManagementSection({ onBack, role, staffName 
     await save(
       async () => {
         await contributionsService.delete(toDelete.id);
+        // The payment row and receipt go with it, so totals and logs stop counting a deleted record.
+        await paymentsService
+          .deleteForPair(toDelete.studentId, toDelete.eventId)
+          .catch((error) => console.warn("Could not remove the deleted contribution's payment rows:", error));
         toast.success(`${toDelete.studentName}'s contribution record has been deleted.`);
         setToDelete(null);
         await reload();
