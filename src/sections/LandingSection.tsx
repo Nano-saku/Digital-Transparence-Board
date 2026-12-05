@@ -248,24 +248,24 @@ function FeatureExplorer({ features }: { features: Feature[] }) {
   const [active, setActive] = useState(0);
   const { icon: Icon, title, text, action } = features[active];
   return (
-    <div className="card grid overflow-hidden p-2 md:grid-cols-[18rem_1fr]">
-      <div role="tablist" aria-label="LSynC features" className="flex gap-1 overflow-x-auto p-1 md:flex-col">
+    <div className="card grid overflow-hidden p-0 md:grid-cols-[17rem_1fr]">
+      <div role="tablist" aria-label="LSynC features" className="sidebar flex gap-1 overflow-x-auto border-b border-line p-3 md:flex-col md:border-b-0 md:border-r">
         {features.map((f, i) => (
           <button
             key={f.title}
             role="tab"
             aria-selected={i === active}
             onClick={() => setActive(i)}
-            className={cn("flex shrink-0 items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-semibold transition", i === active ? "bg-[#0064d2] text-white" : "text-muted hover:bg-surface-2 hover:text-ink")}
+            className={cn("flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium transition", i === active ? "bg-[#0064d2] text-white" : "text-muted hover:bg-surface-2 hover:text-ink")}
           >
             <f.icon className="h-4 w-4 shrink-0" />
             {f.title}
           </button>
         ))}
       </div>
-      <div key={active} role="tabpanel" className="blur-in flex flex-col justify-center gap-5 p-6 sm:p-10">
-        <span className="icon-tile h-14 w-14">
-          <Icon className="h-6 w-6" />
+      <div key={active} role="tabpanel" className="blur-in flex flex-col justify-center gap-5 p-6 md:p-10">
+        <span className="icon-tile h-12 w-12">
+          <Icon className="h-5 w-5" />
         </span>
         <div>
           <h3 className="text-2xl font-extrabold">{title}</h3>
