@@ -170,7 +170,8 @@
 
 body { background: #0a1680; }
 .shader-bg { background: radial-gradient(60% 70% at 15% 20%, #1e00e1 0%, transparent 70%), radial-gradient(55% 60% at 85% 75%, rgb(0 193 219 / 0.8) 0%, transparent 70%), radial-gradient(70% 80% at 60% 10%, #0022ff 0%, transparent 70%), #0a1680; }
-.shader-veil { background: linear-gradient(180deg, rgb(3 6 38 / 0.58), rgb(3 6 38 / 0.46) 45%, rgb(3 6 38 / 0.62)); }
+/* Strong enough that white and powder text stay >= 4.5:1 over the brightest teal the shader reaches. */
+.shader-veil { background: linear-gradient(180deg, rgb(3 6 38 / 0.64), rgb(3 6 38 / 0.6) 45%, rgb(3 6 38 / 0.68)); }
 [data-theme="dark"] .shader-veil { background: rgb(2 4 22 / 0.76); }
 .bg-page, .hero-bg { background: transparent !important; }
 /* Only text sitting on the wallpaper gets the soft shadow, never text inside a pane. */
@@ -346,6 +347,10 @@ input[type="checkbox"], input[type="radio"], progress { accent-color: rgb(var(--
 .btn-orb { display: none; }
 .btn-secondary { background: rgb(255 255 255 / 0.12) !important; border: 1px solid rgb(255 255 255 / 0.1) !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 1px 1px rgb(0 0 0 / 0.2); }
 .input { border-radius: 8px; }
+/* One focus ring, macOS style: the accent border plus a soft accent halo (no outline on top). */
+.input:focus-visible, .input:focus { outline: none !important; border-color: rgb(var(--accent)) !important; box-shadow: 0 0 0 3px rgb(var(--accent) / 0.4) !important; }
+/* Source-list sidebars (feature explorer): a faint tint, like a Finder sidebar. */
+.sidebar { background: rgb(255 255 255 / 0.04); }
 textarea.input { border-radius: 10px; }
 
 /* Segmented controls (nav links, tab bars): an inset track and a raised translucent thumb. */
