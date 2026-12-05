@@ -334,19 +334,18 @@ input[type="checkbox"], input[type="radio"], progress { accent-color: rgb(var(--
 .seg-field input:focus-visible { outline: none !important; }
 .seg-field:focus-within { box-shadow: 0 0 0 3px rgb(var(--accent) / 0.5); }
 
-/* Windows and panes. */
-.card, .card-brand, [role="dialog"].card { border-radius: 14px !important; }
+/* Everything is rounded: soft 22px panes, pill-shaped controls. */
+.card, .card-brand, [role="dialog"].card { border-radius: 22px !important; }
 .card-brand { background: linear-gradient(180deg, rgb(56 156 255 / 0.62), rgb(10 132 255 / 0.55)) !important; }
 
-/* Push buttons: rounded rectangles; the default (primary) button is filled system blue. */
-.btn { border-radius: 8px; }
-.btn-lg { border-radius: 10px; }
+/* Push buttons: pills; the default (primary) button is filled system blue. */
+.btn, .btn-lg { border-radius: 9999px; }
 .btn-primary, .card .btn-primary { background: linear-gradient(180deg, #1f86f5, #0068dc) !important; color: #fff !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 1px 2px rgb(0 0 0 / 0.3) !important; }
 .btn-primary:hover { background: linear-gradient(180deg, #2b8ffa, #0a72e8) !important; }
 .btn-primary:active { background: #0060cc !important; }
 .btn-orb { display: none; }
 .btn-secondary { background: rgb(255 255 255 / 0.12) !important; border: 1px solid rgb(255 255 255 / 0.1) !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 1px 1px rgb(0 0 0 / 0.2); }
-.input { border-radius: 8px; }
+input.input, select.input { border-radius: 9999px; }
 /* One focus ring, macOS style: the accent border plus a soft accent halo (no outline on top). */
 .input:focus-visible, .input:focus { outline: none !important; border-color: rgb(var(--accent)) !important; box-shadow: 0 0 0 3px rgb(var(--accent) / 0.4) !important; }
 /* Lookup lists (landing name search, contribution student picker) sit inside a glass panel, where a nested backdrop blur can't reach the page,
@@ -355,29 +354,29 @@ input[type="checkbox"], input[type="radio"], progress { accent-color: rgb(var(--
 /* The landing search bar keeps concentric corners: a pill bar with pill fields and a pill button on desktop,
    24px card / 16px fields on phones (24 - 8px padding); its dropdown is 18px with 12px rows (18 - 6). */
 .search-bar.card { border-radius: 24px !important; }
-.search-bar .btn { border-radius: 16px; }
+.search-bar .btn { border-radius: 9999px; }
 @media (min-width: 640px) { .search-bar.card, .search-bar .btn { border-radius: 9999px !important; } }
 .lookup-menu { border-radius: 18px !important; }
 /* Source-list sidebars (feature explorer): a faint tint, like a Finder sidebar. */
 .sidebar { background: rgb(255 255 255 / 0.04); }
-textarea.input { border-radius: 10px; }
+textarea.input { border-radius: 18px; }
 
 /* Segmented controls (nav links, tab bars): an inset track and a raised translucent thumb. */
-.nav-track, [role="tablist"].glass { border-radius: 10px !important; padding: 2px !important; background: rgb(255 255 255 / 0.08) !important; border: 1px solid rgb(255 255 255 / 0.08) !important; }
-.nav-track > *, [role="tablist"].glass > * { border-radius: 8px !important; }
+.nav-track, [role="tablist"].glass { border-radius: 9999px !important; padding: 2px !important; background: rgb(255 255 255 / 0.08) !important; border: 1px solid rgb(255 255 255 / 0.08) !important; }
+.nav-track > *, [role="tablist"].glass > * { border-radius: 9999px !important; }
+/* Vertical tab lists (Feedback on desktop) can't be pills: rounded rows in a rounded track instead. */
+@media (min-width: 1024px) { [role="tablist"].seg-vertical { border-radius: 22px !important; padding: 6px !important; } [role="tablist"].seg-vertical > * { border-radius: 16px !important; } }
 .seg-on, .nav-active { background: rgb(255 255 255 / 0.22) !important; color: #fff !important; box-shadow: 0 1px 2px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.12) !important; }
 /* Sidebar-style lists (e.g. the feature explorer): blue selection like the Finder sidebar. */
-.bg-\[\#0064d2\].text-white { border-radius: 8px; }
+.bg-\[\#0064d2\].text-white { border-radius: 9999px; }
 
-/* Menus and popovers: compact, 10px radius, blue selection with white text. */
-[data-radix-popper-content-wrapper] .card { border-radius: 10px !important; padding: 5px !important; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.6), 0 18px 48px -12px rgb(0 0 0 / 0.6) !important; }
+/* Menus and popovers: 16px radius with 10px rows (16 - 6px padding), blue selection with white text. */
+[data-radix-popper-content-wrapper] .card { border-radius: 16px !important; padding: 6px !important; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.6), 0 18px 48px -12px rgb(0 0 0 / 0.6) !important; }
 [data-radix-popper-content-wrapper] .card.p-0 { padding: 0 !important; }
-[role="menuitem"] { border-radius: 5px !important; }
+[role="menuitem"] { border-radius: 10px !important; }
 [role="menuitem"]:is(:hover, [data-highlighted]) { background: #0064d2 !important; color: #fff !important; box-shadow: none !important; }
 [role="menuitem"]:is(:hover, [data-highlighted]) svg { color: #fff !important; }
 
-/* The floating nav reads as a macOS toolbar. */
-.glass-chrome { border-radius: 16px !important; }
 
 /* Phones: the light build keeps macOS shapes on solid surfaces. */
 @media (max-width: 767px) {
