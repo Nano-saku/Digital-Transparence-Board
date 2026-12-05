@@ -109,7 +109,7 @@ export default function LandingSection({ onSearch, onViewTransparency, searching
           </p>
 
           {/* Student lookup */}
-          <form onSubmit={submit} className="hero-intro card relative z-30 mx-auto mt-10 grid max-w-3xl gap-1 p-2 text-left shadow-lift sm:grid-cols-[1fr_1fr_auto] sm:items-center sm:rounded-full">
+          <form onSubmit={submit} className="hero-intro search-bar card relative z-30 mx-auto mt-10 grid max-w-3xl gap-1 p-2 text-left shadow-lift sm:grid-cols-[1fr_1fr_auto] sm:items-center sm:rounded-full">
             <div className="relative">
               <Segment id="lookup-name" label="Student name">
                 <input
@@ -126,7 +126,7 @@ export default function LandingSection({ onSearch, onViewTransparency, searching
                 />
               </Segment>
               {open && (
-                <div className="lookup-menu glass-dense absolute inset-x-0 top-full z-20 mt-2 max-h-72 overflow-y-auto rounded-xl p-1.5 shadow-lift" data-lenis-prevent>
+                <div className="lookup-menu glass-dense absolute inset-x-0 top-full z-20 mt-2 max-h-72 overflow-y-auto p-1.5 shadow-lift" data-lenis-prevent>
                   {loading ? (
                     <p className="flex items-center gap-2 px-3 py-2.5 text-sm text-muted">
                       <Loader2 className="h-4 w-4 animate-spin" /> Searching students…
@@ -140,7 +140,7 @@ export default function LandingSection({ onSearch, onViewTransparency, searching
                           e.preventDefault(); // keep focus so blur doesn't close before the pick
                           pick(s);
                         }}
-                        className="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-surface-2"
+                        className="block w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-surface-2"
                       >
                         {s.name}
                       </button>
@@ -282,7 +282,7 @@ function FeatureExplorer({ features }: { features: Feature[] }) {
 function Segment({ id, label, divided, children }: { id: string; label: string; divided?: boolean; children: ReactNode }) {
   return (
     // The whole segment is the tap target, not just the input line.
-    <label htmlFor={id} className={cn("seg-field block cursor-text rounded-2xl px-5 py-2.5 transition focus-within:bg-surface-2 sm:rounded-full", divided && "sm:rounded-none sm:border-l sm:border-line sm:focus-within:rounded-full")}>
+    <label htmlFor={id} className={cn("seg-field block cursor-text rounded-2xl px-5 py-2.5 transition focus-within:bg-surface-2 sm:rounded-full", divided && "sm:rounded-none sm:border-l sm:border-white/10 sm:focus-within:rounded-full sm:focus-within:border-transparent")}>
       <span className="block text-[11px] font-bold uppercase tracking-wider text-ink">{label}</span>
       {children}
     </label>
