@@ -3,12 +3,20 @@ import { AlertTriangle, CheckCircle2, EyeOff, Lightbulb, MessageCircle, Send, Sh
 import { toast } from "sonner";
 import type { FeedbackItem, ViewState } from "@/types";
 import { feedbackService } from "@/services/db";
-import Page from "@/components/ui/Page";
 import Field from "@/components/ui/Field";
 
 type FeedbackType = FeedbackItem["type"];
 
-const TABS: Record<FeedbackType, { label: string; icon: typeof MessageCircle; title: string; subtitle: string; placeholder: string }> = {
+const TABS: Record<
+  FeedbackType,
+  {
+    label: string;
+    icon: typeof MessageCircle;
+    title: string;
+    subtitle: string;
+    placeholder: string;
+  }
+> = {
   inquiry: {
     label: "Inquiry",
     icon: MessageCircle,
@@ -32,7 +40,13 @@ const TABS: Record<FeedbackType, { label: string; icon: typeof MessageCircle; ti
   },
 };
 
-const EMPTY = { title: "", message: "", studentName: "", studentId: "", isAnonymous: false };
+const EMPTY = {
+  title: "",
+  message: "",
+  studentName: "",
+  studentId: "",
+  isAnonymous: false,
+};
 
 export default function FeedbackSection({ defaultTab }: { defaultTab: ViewState }) {
   const [tab, setTab] = useState<FeedbackType>(defaultTab in TABS ? (defaultTab as FeedbackType) : "inquiry");
@@ -77,126 +91,143 @@ export default function FeedbackSection({ defaultTab }: { defaultTab: ViewState 
   };
 
   return (
-    <Page
-      eyebrow="We're listening"
-      title="Feedback & Communication"
-      subtitle="We value your input. Share your questions, concerns, or suggestions with us."
-      hero={
-        <div role="tablist" className="glass inline-flex flex-wrap gap-1 rounded-full p-1">
-          {(Object.keys(TABS) as FeedbackType[]).map((key) => {
-            const { icon: Icon, label } = TABS[key];
-            const active = key === tab;
-            return (
-              <button
-                key={key}
-                role="tab"
-                aria-selected={active}
-                onClick={() => setTab(key)}
-                className={`btn ${active ? "seg-on" : "text-white/80 hover:bg-white/10 hover:text-white"}`}
-              >
-                <Icon className="h-4 w-4" /> {label}
-              </button>
-            );
-          })}
-        </div>
-      }
-    >
-      <div className="card mx-auto max-w-2xl p-6 lg:p-8">
-        <div className="mb-6 flex items-center gap-4">
-          <div className="icon-tile">
-            <config.icon className="h-5 w-5" />
+    // One screen on desktop: intro + type picker on the left, the form on the right. Stacks on phones.
+    <section className="hero-bg flex min-h-[100svh] items-center px-4 pb-8 pt-24 sm:px-6 lg:px-8 lg:pb-5 lg:pt-[5.5rem]">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+        <div className="animate-fade-up">
+          <span className="eyebrow">We're listening</span>
+          <h1 className="blur-in mt-3 text-3xl font-extrabold text-white lg:text-4xl">Feedback &amp; Communication</h1>
+          <p className="mt-2 max-w-md text-sm text-white/75 lg:text-base">Share your questions, concerns, or suggestions with the council.</p>
+
+          <div role="tablist" aria-label="Feedback type" className="glass mt-6 grid grid-cols-3 gap-1 rounded-full p-1 lg:grid-cols-1 lg:rounded-2xl lg:p-1.5">
+            {(Object.keys(TABS) as FeedbackType[]).map((key) => {
+              const { icon: Icon, label, subtitle } = TABS[key];
+              const active = key === tab;
+              return (
+                <button
+                  key={key}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setTab(key)}
+                  className={`btn justify-center gap-2 px-2 lg:h-auto lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-left ${active ? "seg-on" : "text-white/80 hover:bg-white/10 hover:text-white"}`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span className="min-w-0">
+                    <span className="block">{label}</span>
+                    <span className={`hidden text-xs font-normal lg:block ${active ? "text-white/80" : "text-white/60"}`}>{subtitle}</span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
-          <div>
-            <h2 className="text-xl">{config.title}</h2>
-            <p className="text-sm text-muted">{config.subtitle}</p>
-          </div>
+
+          <p className="mt-6 hidden max-w-md items-start gap-2 text-xs text-white/65 lg:flex">
+            <Shield className="mt-0.5 h-4 w-4 shrink-0" />
+            Every submission is reviewed by the student council and handled confidentially. Anonymous submissions cannot receive direct responses.
+          </p>
         </div>
 
-        {submitted ? (
-          <div className="py-10 text-center">
-            <div className="icon-tile mx-auto mb-4 h-16 w-16 border-success/30 bg-success/10 text-success">
-              <CheckCircle2 className="h-8 w-8" />
+        <div className="card w-full animate-fade-up p-5 sm:p-6 lg:p-7">
+          <div className="mb-5 flex items-center gap-3 lg:hidden">
+            <div className="icon-tile h-10 w-10">
+              <config.icon className="h-5 w-5" />
             </div>
-            <h3 className="text-xl">Thank You!</h3>
-            <p className="mt-1 text-muted">
-              Your {tab} has been submitted successfully. We will review it and get back to you soon.
-            </p>
+            <div className="min-w-0">
+              <h2 className="text-lg">{config.title}</h2>
+              <p className="text-sm text-muted">{config.subtitle}</p>
+            </div>
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <Field label="Title (optional)">
-              <input
-                className="input"
-                value={form.title}
-                onChange={(e) => set({ title: e.target.value })}
-                placeholder="Brief title for your feedback"
-                disabled={submitting}
-              />
-            </Field>
-            <Field label={<>Message <span className="text-danger">*</span></>}>
-              <textarea
-                className="input min-h-[150px] resize-none"
-                value={form.message}
-                onChange={(e) => set({ message: e.target.value })}
-                placeholder={config.placeholder}
-                required
-                disabled={submitting}
-              />
-            </Field>
+          <h2 className="mb-5 hidden text-xl lg:block">{config.title}</h2>
 
-            <button
-              type="button"
-              role="switch"
-              aria-checked={form.isAnonymous}
-              onClick={() => setForm((f) => ({ ...f, isAnonymous: !f.isAnonymous }))}
-              disabled={submitting}
-              className="flex w-full items-center gap-3 rounded-2xl border border-line bg-surface-2 p-4 text-left text-sm text-muted"
-            >
-              <span className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${form.isAnonymous ? "bg-brand-500" : "switch-off"}`}>
-                <span
-                  className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${form.isAnonymous ? "translate-x-5" : "translate-x-1"}`}
-                />
-              </span>
-              {form.isAnonymous ? <EyeOff className="h-4 w-4" /> : <User className="h-4 w-4" />}
-              {form.isAnonymous ? "Submit anonymously" : "Include my information"}
-            </button>
-
-            {!form.isAnonymous && (
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Your name">
-                  <input
-                    className="input"
-                    value={form.studentName}
-                    onChange={(e) => set({ studentName: e.target.value })}
-                    placeholder="Juan Dela Cruz"
-                    disabled={submitting}
-                  />
-                </Field>
-                <Field label="Student ID">
-                  <input
-                    className="input"
-                    value={form.studentId}
-                    onChange={(e) => set({ studentId: e.target.value })}
-                    placeholder="2021-00001"
-                    disabled={submitting}
-                  />
-                </Field>
+          {submitted ? (
+            <div className="py-10 text-center">
+              <div className="icon-tile mx-auto mb-4 h-16 w-16 border-success/30 bg-success/10 text-success">
+                <CheckCircle2 className="h-8 w-8" />
               </div>
-            )}
+              <h3 className="text-xl">Thank You!</h3>
+              <p className="mt-1 text-muted">Your {tab} has been submitted successfully. We will review it and get back to you soon.</p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <Field label="Title (optional)">
+                <input
+                  className="input"
+                  value={form.title}
+                  onChange={(e) => set({ title: e.target.value })}
+                  placeholder="Brief title for your feedback"
+                  disabled={submitting}
+                />
+              </Field>
+              <Field
+                label={
+                  <>
+                    Message <span className="text-danger">*</span>
+                  </>
+                }
+              >
+                <textarea
+                  className="input min-h-[112px] resize-none"
+                  value={form.message}
+                  onChange={(e) => set({ message: e.target.value })}
+                  placeholder={config.placeholder}
+                  required
+                  disabled={submitting}
+                />
+              </Field>
 
-            <button type="submit" className="btn btn-primary btn-lg w-full" disabled={submitting || !form.message.trim()}>
-              <Send className="h-4 w-4" />
-              {submitting ? "Submitting…" : `Submit ${config.label}`}
-            </button>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={form.isAnonymous}
+                onClick={() => setForm((f) => ({ ...f, isAnonymous: !f.isAnonymous }))}
+                disabled={submitting}
+                className="flex w-full items-center gap-3 rounded-xl border border-line bg-surface-2 px-4 py-2.5 text-left text-sm text-muted"
+              >
+                <span className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${form.isAnonymous ? "bg-brand-500" : "switch-off"}`}>
+                  <span
+                    className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${form.isAnonymous ? "translate-x-5" : "translate-x-1"}`}
+                  />
+                </span>
+                {form.isAnonymous ? <EyeOff className="h-4 w-4" /> : <User className="h-4 w-4" />}
+                {form.isAnonymous ? "Submit anonymously" : "Include my information"}
+              </button>
 
-            <p className="flex items-start gap-2 text-xs text-muted">
-              <Shield className="mt-0.5 h-4 w-4 shrink-0" />
-              Your feedback is important to us. All submissions are reviewed by the student council and will be handled with
-              confidentiality. Anonymous submissions cannot receive direct responses.
-            </p>
-          </form>
-        )}
+              {!form.isAnonymous && (
+                <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                  <Field label="Your name">
+                    <input
+                      className="input"
+                      value={form.studentName}
+                      onChange={(e) => set({ studentName: e.target.value })}
+                      placeholder="Juan Dela Cruz"
+                      disabled={submitting}
+                    />
+                  </Field>
+                  <Field label="Student ID">
+                    <input
+                      className="input"
+                      value={form.studentId}
+                      onChange={(e) => set({ studentId: e.target.value })}
+                      placeholder="2021-00001"
+                      disabled={submitting}
+                    />
+                  </Field>
+                </div>
+              )}
+
+              <button type="submit" className="btn btn-primary btn-lg w-full" disabled={submitting || !form.message.trim()}>
+                <Send className="h-4 w-4" />
+                {submitting ? "Submitting…" : `Submit ${config.label}`}
+              </button>
+
+              <p className="flex items-start gap-2 text-xs text-muted lg:hidden">
+                <Shield className="mt-0.5 h-4 w-4 shrink-0" />
+                Reviewed by the student council and handled confidentially. Anonymous submissions cannot receive direct responses.
+              </p>
+            </form>
+          )}
+        </div>
       </div>
-    </Page>
+    </section>
   );
 }

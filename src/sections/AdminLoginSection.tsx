@@ -71,13 +71,11 @@ export default function AdminLoginSection({ onLogin, onForgotPassword }: AdminLo
         </button>
       </form>
 
-      <div className="mt-6 space-y-3 border-t border-line pt-5 text-center text-xs text-muted">
-        <p className="flex items-center justify-center gap-1.5">
+      <div className="mt-6 space-y-1.5 border-t border-line pt-5 text-center text-xs text-muted lg:text-left">
+        <p className="flex items-center justify-center gap-1.5 lg:justify-start">
           <Shield className="h-3.5 w-3.5" /> All actions are logged for security purposes
         </p>
-        <p className="rounded-2xl bg-surface-2 p-3">
-          Don't have an account? Ask the Student Council Administrator to create one for you.
-        </p>
+        <p>No account? Ask the Student Council Administrator to create one for you.</p>
       </div>
     </AuthLayout>
   );

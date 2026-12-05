@@ -17,48 +17,65 @@ interface AuthLayoutProps {
   children: ReactNode;
 }
 
-/** Full-screen hero shell shared by the officer sign-in / password pages. */
+/**
+ * Full-screen shell shared by the officer sign-in / password pages, sized to fit one screen.
+ * With `aside` (sign-in) it is a single horizontal window on desktop — the pitch on the left, the
+ * form on the right — and a plain vertical card on phones.
+ */
 export default function AuthLayout({ title, subtitle, icon: Icon, aside, children }: AuthLayoutProps) {
+  const heading = (
+    <div className={`mb-6 text-center ${aside ? "lg:text-left" : ""}`}>
+      {Icon ? (
+        <div className="icon-tile mx-auto mb-4 h-12 w-12">
+          <Icon className="h-5 w-5" />
+        </div>
+      ) : (
+        <img
+          src="/lsc-logo.jpg"
+          alt="LSC Seal"
+          className={`mx-auto mb-4 h-12 w-12 rounded-full object-cover ring-4 ring-brand-500/15 ${aside ? "lg:hidden" : ""}`}
+        />
+      )}
+      <h2 className="text-2xl font-extrabold">{title}</h2>
+      <p className="mt-1 text-sm text-muted">{subtitle}</p>
+    </div>
+  );
+
   return (
-    <section className="hero-bg flex min-h-screen items-center px-4 pb-12 pt-24 sm:px-6">
-      <div
-        className={`mx-auto grid w-full items-center gap-12 ${aside ? "max-w-6xl lg:grid-cols-[1.1fr_1fr]" : "max-w-md"}`}
-      >
-        {aside && (
-          <div className="hidden animate-fade-up lg:block">
-            <span className="eyebrow">Officer portal</span>
-            <h1 className="mt-5 text-5xl font-extrabold leading-tight text-white">
-              Run the council <span className="text-powder">in the open.</span>
-            </h1>
-            <p className="mt-4 max-w-md text-white/70">
-              Manage students, events, contributions and reports — every change stays transparent to the student body.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+    <section className="hero-bg flex min-h-[100svh] items-center px-4 pb-4 pt-20 sm:px-6 sm:pb-8 sm:pt-24">
+      {aside ? (
+        <div className="card mx-auto grid w-full max-w-md animate-fade-up overflow-hidden p-0 shadow-lift lg:max-w-5xl lg:grid-cols-[1fr_1.05fr]">
+          <div className="sidebar hidden flex-col justify-between gap-8 border-r border-line p-10 lg:flex">
+            <div>
+              <img src="/lsc-logo.jpg" alt="LSC Seal" className="h-12 w-12 rounded-full object-cover ring-4 ring-brand-500/15" />
+              <span className="eyebrow mt-8">Officer portal</span>
+              <h1 className="mt-3 text-4xl font-extrabold leading-tight text-white">
+                Run the council <span className="text-powder">in the open.</span>
+              </h1>
+              <p className="mt-3 max-w-sm text-sm text-muted">
+                Manage students, events, contributions and reports — every change stays transparent to the student body.
+              </p>
+            </div>
+            <ul className="space-y-2.5 text-sm text-ink">
               {TRUST.map(({ icon: TIcon, label }) => (
-                <span key={label} className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm">
+                <li key={label} className="flex items-center gap-2.5">
                   <TIcon className="h-4 w-4 text-powder" />
                   {label}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-        )}
-
-        <div className="card mx-auto w-full max-w-md animate-fade-up p-8 shadow-lift">
-          <div className="mb-6 text-center">
-            {Icon ? (
-              <div className="icon-tile mx-auto mb-4 h-14 w-14">
-                <Icon className="h-6 w-6" />
-              </div>
-            ) : (
-              <img src="/lsc-logo.jpg" alt="LSC Seal" className="mx-auto mb-4 h-14 w-14 rounded-full object-cover ring-4 ring-brand-500/15" />
-            )}
-            <h2 className="text-2xl font-extrabold">{title}</h2>
-            <p className="mt-1 text-sm text-muted">{subtitle}</p>
+          <div className="p-7 sm:p-10">
+            {heading}
+            {children}
           </div>
+        </div>
+      ) : (
+        <div className="card mx-auto w-full max-w-md animate-fade-up p-7 shadow-lift sm:p-8">
+          {heading}
           {children}
         </div>
-      </div>
+      )}
     </section>
   );
 }
