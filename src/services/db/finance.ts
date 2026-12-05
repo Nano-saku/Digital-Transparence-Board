@@ -423,6 +423,16 @@ export const paymentsService = {
 
   update: (id: string, record: Partial<PaymentRecord>): Promise<PaymentRecord> => payments.update(id, record),
 
+  /** Drops a stored receipt that no longer matches the payment (record pages then generate a current one). */
+  clearReceipt: async (id: string): Promise<void> => {
+    await unwrap(sb().from("payments").update({ receipt_url: null }).eq("id", id));
+  },
+
+  /** Removes every payment row for a student/event pair (online only). */
+  deleteForPair: async (studentId: string, eventId: string): Promise<void> => {
+    await unwrap(sb().from("payments").delete().eq("student_id", studentId).eq("event_id", eventId));
+  },
+
   /**
    * Deletes a CONTRIBUTION (by its id) and every payment for its
    * student/event. Online only: a read followed by a two-table delete can't

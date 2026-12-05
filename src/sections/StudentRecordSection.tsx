@@ -199,8 +199,15 @@ export default function StudentRecordSection({ student, onBack, currentUserId, c
   const counted = counts.present + counts.absent;
   const attendanceRate = counted ? Math.round((counts.present / counted) * 100) : 0;
 
-  // The stored payment (with receipt) for an event, if any.
-  const paymentFor = (record: ContributionRecord) => payments.find((p) => p.eventId === record.eventId && p.receiptUrl);
+  // The stored payment for an event, if any.
+  const paymentFor = (record: ContributionRecord) => payments.find((p) => p.eventId === record.eventId);
+  // A stored receipt / installment history is only trusted while it matches the current paid amount:
+  // a contribution edited before payments were kept in sync would otherwise show the old figures.
+  const cents = (amount: number) => Math.round(amount * 100);
+  const isCurrent = (payment: PaymentRecord | undefined, record: ContributionRecord): payment is PaymentRecord =>
+    !!payment && cents(payment.amount) === cents(record.amountPaid);
+  const historyMatches = (payment: PaymentRecord, record: ContributionRecord) =>
+    cents(payment.paymentItems.reduce((sum, item) => sum + item.amount, 0)) === cents(record.amountPaid);
 
   const receiptDetails = async (record: ContributionRecord, payment?: PaymentRecord) => ({
     tag: "CONTRIBUTION RECORD" as const,
@@ -215,8 +222,8 @@ export default function StudentRecordSection({ student, onBack, currentUserId, c
     requiredAmount: record.requiredAmount,
     remainingBalance: record.remainingBalance,
     statusLabel: contributionStatus(record).label,
-    // Installment history renders as a payment-history table on the receipt.
-    paymentItems: payment?.paymentItems,
+    // Installment history renders as a payment-history table on the receipt (only when it adds up).
+    paymentItems: payment && historyMatches(payment, record) ? payment.paymentItems : undefined,
   });
 
   const runReceiptAction = async (action: "preview" | "download", record: ContributionRecord, task: () => Promise<void>) => {
@@ -235,7 +242,7 @@ export default function StudentRecordSection({ student, onBack, currentUserId, c
   // Prefer a receipt stored with an actual payment; otherwise generate one.
   const previewReceipt = (record: ContributionRecord) => {
     const payment = paymentFor(record);
-    if (payment?.receiptUrl) return setReceiptUrl(payment.receiptUrl);
+    if (isCurrent(payment, record) && payment.receiptUrl) return setReceiptUrl(payment.receiptUrl);
     void runReceiptAction("preview", record, async () => setReceiptUrl(await createContributionReceiptPreview(await receiptDetails(record, payment))));
   };
 

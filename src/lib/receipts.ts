@@ -137,7 +137,7 @@ const xml = (s: string): string =>
 const formatAmount = (n: number): string =>
   n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-const peso = (n: number) => `₱${formatAmount(n)}`;
+const peso = (n: number) => (n < 0 ? `−₱${formatAmount(-n)}` : `₱${formatAmount(n)}`);
 
 const formatDateHuman = (iso: string): string => {
   const date = new Date(iso);
@@ -215,7 +215,7 @@ function historyTableSvg(items: NonNullable<ReceiptDetails["paymentItems"]>, cap
         `<text x="${num}" y="${ry}" font-family="monospace" font-size="12" fill="#374151">${i + 1}</text>`,
         `<text x="${amount}" y="${ry}" font-family="monospace" font-size="12" fill="${INK}">${peso(item.amount)}</text>`,
         `<text x="${date}" y="${ry}" font-family="${SANS}" font-size="12" fill="#374151">${xml(formatDateHuman(item.date))}</text>`,
-        `<text x="${status}" y="${ry}" font-family="${SANS}" font-size="12" font-weight="bold" fill="${item.status === "Fully Paid" ? GREEN : AMBER}">${xml(item.status)}</text>`,
+        `<text x="${status}" y="${ry}" font-family="${SANS}" font-size="12" font-weight="bold" fill="${item.amount < 0 ? "#6b7280" : item.status === "Fully Paid" ? GREEN : AMBER}">${xml(item.amount < 0 ? "Correction" : item.status)}</text>`,
       ];
     }),
   ].join("\n    ");
