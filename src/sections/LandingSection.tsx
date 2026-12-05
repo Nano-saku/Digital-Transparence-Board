@@ -163,7 +163,7 @@ export default function LandingSection({ onSearch, onViewTransparency, searching
                 className="w-full bg-transparent text-sm font-medium text-ink outline-none placeholder:text-muted/70"
               />
             </Segment>
-            <button type="submit" disabled={searching} className="btn btn-primary btn-lg mt-1 sm:mt-0">
+            <button type="submit" disabled={searching} className="btn btn-primary btn-lg mt-1 sm:mt-0 sm:h-auto sm:self-stretch sm:px-7">
               {searching ? "Checking…" : "View My Record"}
               <span className="btn-orb">{searching ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}</span>
             </button>
@@ -256,7 +256,7 @@ function FeatureExplorer({ features }: { features: Feature[] }) {
             role="tab"
             aria-selected={i === active}
             onClick={() => setActive(i)}
-            className={cn("flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium transition", i === active ? "bg-[#0064d2] text-white" : "text-muted hover:bg-surface-2 hover:text-ink")}
+            className={cn("flex shrink-0 items-center gap-2.5 rounded-full px-3.5 py-2 text-left text-sm font-medium transition", i === active ? "bg-[#0064d2] text-white" : "text-muted hover:bg-surface-2 hover:text-ink")}
           >
             <f.icon className="h-4 w-4 shrink-0" />
             {f.title}

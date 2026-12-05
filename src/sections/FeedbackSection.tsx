@@ -99,7 +99,7 @@ export default function FeedbackSection({ defaultTab }: { defaultTab: ViewState 
           <h1 className="blur-in mt-3 text-3xl font-extrabold text-white lg:text-4xl">Feedback &amp; Communication</h1>
           <p className="mt-2 max-w-md text-sm text-white/75 lg:text-base">Share your questions, concerns, or suggestions with the council.</p>
 
-          <div role="tablist" aria-label="Feedback type" className="glass mt-6 grid grid-cols-3 gap-1 rounded-full p-1 lg:grid-cols-1 lg:rounded-2xl lg:p-1.5">
+          <div role="tablist" aria-label="Feedback type" className="glass seg-vertical mt-6 grid grid-cols-3 gap-1 rounded-full p-1 lg:grid-cols-1 lg:rounded-2xl lg:p-1.5">
             {(Object.keys(TABS) as FeedbackType[]).map((key) => {
               const { icon: Icon, label, subtitle } = TABS[key];
               const active = key === tab;
