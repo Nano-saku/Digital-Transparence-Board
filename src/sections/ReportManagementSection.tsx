@@ -330,7 +330,7 @@ export default function ReportManagementSection({ onBack }: { onBack: () => void
                 role="tab"
                 aria-selected={active}
                 onClick={() => setReportType(key)}
-                className={`btn ${active ? "bg-white text-brand-700 shadow-soft" : "text-white/80 hover:bg-white/10 hover:text-white"}`}
+                className={`btn ${active ? "seg-on" : "text-white/80 hover:bg-white/10 hover:text-white"}`}
               >
                 <Icon className="h-4 w-4" /> {label}
               </button>

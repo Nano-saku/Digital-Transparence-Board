@@ -185,7 +185,7 @@ export default function LandingSection({ onSearch, onViewTransparency, searching
               <p className="mt-1 text-2xl font-extrabold">₱48,250</p>
               <div className="mt-4 flex h-14 items-end gap-1.5">
                 {[40, 65, 50, 85, 60, 95, 75].map((h, i) => (
-                  <span key={i} className="flex-1 rounded-full bg-[#1449ff]/80" style={{ height: `${h}%` }} />
+                  <span key={i} className="flex-1 rounded-full bg-[#0a84ff]/80" style={{ height: `${h}%` }} />
                 ))}
               </div>
             </div>
@@ -208,7 +208,7 @@ export default function LandingSection({ onSearch, onViewTransparency, searching
               <p className="text-xs font-semibold text-muted">Receipts verified</p>
               {["Sports fest supplies", "Org fair booth", "Seminar snacks"].map((r) => (
                 <p key={r} className="flex items-center gap-2 text-sm font-medium">
-                  <BadgeCheck className="h-4 w-4 shrink-0 text-[#1449ff]" /> {r}
+                  <BadgeCheck className="h-4 w-4 shrink-0 text-[#0a84ff]" /> {r}
                 </p>
               ))}
             </div>
@@ -256,7 +256,7 @@ function FeatureExplorer({ features }: { features: Feature[] }) {
             role="tab"
             aria-selected={i === active}
             onClick={() => setActive(i)}
-            className={cn("flex shrink-0 items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-semibold transition", i === active ? "bg-[#1449ff] text-white" : "text-muted hover:bg-surface-2 hover:text-ink")}
+            className={cn("flex shrink-0 items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-semibold transition", i === active ? "bg-[#0064d2] text-white" : "text-muted hover:bg-surface-2 hover:text-ink")}
           >
             <f.icon className="h-4 w-4 shrink-0" />
             {f.title}
@@ -282,7 +282,7 @@ function FeatureExplorer({ features }: { features: Feature[] }) {
 function Segment({ id, label, divided, children }: { id: string; label: string; divided?: boolean; children: ReactNode }) {
   return (
     // The whole segment is the tap target, not just the input line.
-    <label htmlFor={id} className={cn("block cursor-text rounded-2xl px-5 py-2.5 transition focus-within:bg-surface-2 sm:rounded-full", divided && "sm:rounded-none sm:border-l sm:border-line sm:focus-within:rounded-full")}>
+    <label htmlFor={id} className={cn("seg-field block cursor-text rounded-2xl px-5 py-2.5 transition focus-within:bg-surface-2 sm:rounded-full", divided && "sm:rounded-none sm:border-l sm:border-line sm:focus-within:rounded-full")}>
       <span className="block text-[11px] font-bold uppercase tracking-wider text-ink">{label}</span>
       {children}
     </label>

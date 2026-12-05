@@ -142,7 +142,7 @@ export default function AdminDashboardSection({ onNavigate, role, userEmail }: A
         </div>
       }
     >
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="space-y-6">
           <section className="card p-5 lg:p-6" aria-labelledby="attention-heading">
             <h2 id="attention-heading" className="text-base font-bold text-ink">Needs attention</h2>
@@ -206,7 +206,7 @@ export default function AdminDashboardSection({ onNavigate, role, userEmail }: A
                             {formatPeso(collected)} / {formatPeso(expected)}
                           </p>
                           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-2">
-                            <div className="h-full rounded-full bg-[#1449ff] transition-all duration-500" style={{ width: `${progress}%` }} />
+                            <div className="h-full rounded-full bg-[#0a84ff] transition-all duration-500" style={{ width: `${progress}%` }} />
                           </div>
                         </li>
                       );

@@ -242,7 +242,7 @@ export default function OfficerVolunteersManagementSection({ onBack, role }: Off
               className={cn("btn btn-sm", activeTab === tab ? "btn-primary" : "btn-ghost")}
             >
               <Icon className="h-3.5 w-3.5" /> {label}
-              <span className={cn("rounded-full px-1.5 text-[11px]", activeTab === tab ? "bg-white/20" : "bg-surface-2")}>{count}</span>
+              <span className={cn("rounded-full px-1.5 text-[11px] font-bold", activeTab === tab ? "bg-black/25" : "bg-surface-2")}>{count}</span>
             </button>
           ))}
         </div>

@@ -7,7 +7,7 @@ import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { pressOrigin, radiusFor } from "@/lib/transition";
 
 const SIZES = { sm: "max-w-sm", md: "max-w-md", lg: "max-w-lg", xl: "max-w-2xl", "2xl": "max-w-3xl" };
-const CARD_RADIUS = 24;
+const CARD_RADIUS = 14; // macOS window radius
 
 interface ModalProps {
   open: boolean;
