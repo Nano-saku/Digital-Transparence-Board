@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { Edit2, FileSpreadsheet, Plus, QrCode, Trash2, UserPlus, Users } from "lucide-react";
+import { Edit2, FileSpreadsheet, Plus, QrCode, Trash2, UserPlus, Users } from "@/components/icons";
 import type { Student } from "@/types";
 import { studentsService } from "@/services/db";
 import { getOrdinalSuffix } from "@/lib/format";

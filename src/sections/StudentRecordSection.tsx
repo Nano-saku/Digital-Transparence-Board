@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import type { LucideIcon } from "lucide-react";
-import { Calendar, CalendarDays, CheckCircle, ChevronDown, Clock, Download, Eye, FileText, FolderOpen, HeartHandshake, PieChart, Sparkles, Wallet, XCircle } from "lucide-react";
+import type { LucideIcon } from "@/components/icons";
+import { Calendar, CalendarDays, CheckCircle, ChevronDown, Clock, Download, Eye, FileText, FolderOpen, HeartHandshake, PieChart, Sparkles, Wallet, XCircle } from "@/components/icons";
 import { toast } from "sonner";
 import type { AttendanceRecord, ContributionRecord, Event, EventVolunteer, PaymentRecord, Student, StudentRequirementFile, UserRole } from "@/types";
 import { attendanceService, contributionsService, eventVolunteersService, eventsService, paymentsService, studentRequirementFilesService } from "@/services/db";

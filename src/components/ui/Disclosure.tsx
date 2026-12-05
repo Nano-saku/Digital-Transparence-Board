@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 /** Height-animating reveal (grid 0fr → 1fr) that resolves from a blur; content is inert while closed. */

@@ -1,5 +1,5 @@
 import { useState, useSyncExternalStore, type ReactNode } from "react";
-import { ChevronDown, Facebook, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { ChevronDown, Facebook, Mail, MapPin, Phone, ShieldCheck } from "@/components/icons";
 import { Reveal } from "@/components/ui/Disclosure";
 import { cn } from "@/lib/utils";
 import { FACEBOOK_PAGE_URL } from "@/lib/constants";

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
-import { Calendar, CalendarClock, ClipboardCheck, Clock, CloudSun, Moon, Pencil, Plus, Sun, Target, Trash2, UserCheck, Wallet, type LucideIcon } from "lucide-react";
+import { Calendar, CalendarClock, ClipboardCheck, Clock, CloudSun, Moon, Pencil, Plus, Sun, Target, Trash2, UserCheck, Wallet, type LucideIcon } from "@/components/icons";
 import { boardMembersService, contributionsService, eventsService, financialReportingService } from "@/services/db";
 import { notificationsService } from "@/services/notificationsService";
 import { useLiveData } from "@/hooks/useLiveData";

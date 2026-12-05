@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AlertTriangle, CheckCircle2, EyeOff, Lightbulb, MessageCircle, Send, Shield, User } from "lucide-react";
+import { AlertTriangle, CheckCircle2, EyeOff, Lightbulb, MessageCircle, Send, Shield, User } from "@/components/icons";
 import { toast } from "sonner";
 import type { FeedbackItem, ViewState } from "@/types";
 import { feedbackService } from "@/services/db";

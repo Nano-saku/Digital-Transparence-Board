@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent, ReactNode } from "react";
-import { AlertCircle, ChevronsDown, ChevronsUp, Download, Maximize2, ZoomIn, ZoomOut } from "lucide-react";
+import { AlertCircle, ChevronsDown, ChevronsUp, Download, Maximize2, ZoomIn, ZoomOut } from "@/components/icons";
 import { readSheet } from "read-excel-file/browser";
 import type { StudentRequirementFile } from "@/types";
 import Modal from "@/components/ui/Modal";

@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
-import { AlertCircle, Award, CheckCircle2, Edit2, Info, Layers, Plus, ShieldCheck, Sparkles, Trash2, UserPlus, Users, X } from "lucide-react";
+import { AlertCircle, Award, CheckCircle2, Edit2, Info, Layers, Plus, ShieldCheck, Sparkles, Trash2, UserPlus, Users, X } from "@/components/icons";
 import { toast } from "sonner";
 import { lscOfficersService, eventVolunteersService, studentsService, eventsService, formatLscPositions, OFFICIAL_LSC_POSITIONS } from "@/services/db";
 import { useLiveData } from "@/hooks/useLiveData";

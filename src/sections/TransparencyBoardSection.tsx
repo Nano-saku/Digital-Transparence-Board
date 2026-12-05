@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
-import { ArrowRight, ChevronDown, Download, Eye, FileText, MessageCircle, Pencil, PieChart, Plus, Trash2, TrendingDown, TrendingUp, Upload } from "lucide-react";
+import { ArrowRight, ChevronDown, Download, Eye, FileText, MessageCircle, Pencil, PieChart, Plus, Trash2, TrendingDown, TrendingUp, Upload } from "@/components/icons";
 import type { ViewState, Transaction, FinancialReport, EventAllocation, UserRole, Event } from "@/types";
 import { transactionsService, financialReportingService, eventsService } from "@/services/db";
 import { uploadReceiptFile } from "@/lib/receipts";
@@ -429,7 +429,7 @@ function AllocationRow({ allocation: a, open, onToggle }: { allocation: EventAll
         <ChevronDown className={cn("col-start-3 row-start-1 h-4 w-4 text-muted transition-[rotate] duration-500 sm:col-start-4", open && "[rotate:180deg]")} />
       </button>
       <DisclosureReveal open={open} id={id}>
-        <dl className="grid grid-cols-2 gap-2 px-5 pb-5 sm:grid-cols-4 sm:px-6">
+        <dl className={cn("grid grid-cols-2 gap-2 px-5 pb-5 sm:px-6 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1", details.length === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3")}>
           {details.map(([label, value]) => (
             <div key={label} className="rounded-2xl bg-surface-2 px-4 py-3">
               <dt className="text-[11px] font-medium text-muted">{label}</dt>

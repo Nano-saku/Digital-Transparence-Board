@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Bell, BellRing, Plus, Trash2 } from "lucide-react";
+import { Bell, BellRing, Plus, Trash2 } from "@/components/icons";
 import { toast } from "sonner";
 import { Menu, MenuContent, MenuTrigger } from "@/components/ui/Menu";
 import { notificationsService as svc, type AppNotification } from "@/services/notificationsService";

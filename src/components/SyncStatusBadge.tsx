@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AlertTriangle, CheckCircle2, CloudOff, Loader2 } from "lucide-react";
+import { AlertTriangle, CheckCircle2, CloudOff, Loader2 } from "@/components/icons";
 import { toast } from "sonner";
 import { offlineSyncService, type SyncState } from "@/lib/offlineSync";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";

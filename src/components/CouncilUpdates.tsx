@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ExternalLink, Facebook } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Facebook } from "@/components/icons";
 import { notificationsService, type AppNotification } from "@/services/notificationsService";
 import { FACEBOOK_PAGE_URL } from "@/lib/constants";
 import { formatDate } from "@/lib/format";

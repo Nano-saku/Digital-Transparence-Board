@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { ClipboardList, Coins, RefreshCw, type LucideIcon } from "lucide-react";
+import { ClipboardList, Coins, RefreshCw, type LucideIcon } from "@/components/icons";
 import { toast } from "sonner";
 import { auditLogsService, paymentsService } from "@/services/db";
 import type { AuditLog, PaymentRecord } from "@/types";

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, MailCheck } from "lucide-react";
+import { ArrowLeft, MailCheck } from "@/components/icons";
 import { toast } from "sonner";
 import Field from "@/components/ui/Field";
 import AuthLayout from "./AuthLayout";
