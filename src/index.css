@@ -319,6 +319,7 @@ html, * { scrollbar-width: none; }
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .top-blur > i { display: none; }
   .card, .glass-dense, [data-radix-popper-content-wrapper] .card, [role="dialog"].card, .glass-chrome, .card-brand, footer.bg-brand-950 { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgb(14 20 64) !important; }
 }
 
@@ -334,6 +335,8 @@ h1, h2, h3, h4 { letter-spacing: -0.022em; }
 input[type="checkbox"], input[type="radio"], progress { accent-color: rgb(var(--accent)); }
 /* Search-bar segments: the rounded segment carries the focus ring, not the bare input inside it. */
 .seg-field input:focus-visible { outline: none !important; }
+/* Menu rows show focus with their blue highlight, as on macOS, not a ring around it. */
+:is([role="menuitem"], [role="option"]):focus-visible { outline: none !important; }
 .seg-field:focus-within { box-shadow: 0 0 0 3px rgb(var(--accent) / 0.5); }
 
 /* Everything is rounded: soft 22px panes, pill-shaped controls. */
@@ -359,6 +362,32 @@ input.input, select.input { border-radius: 9999px; }
 .search-bar .btn { border-radius: 9999px; }
 @media (min-width: 640px) { .search-bar.card, .search-bar .btn { border-radius: 9999px !important; } }
 .lookup-menu { border-radius: 18px !important; }
+/* Switches: a 46x28 pill with a 24px knob. The knob is placed by its left/right edges and the edge in
+   the direction of travel springs first while the other trails, so it stretches like a droplet. */
+.switch { position: relative; flex-shrink: 0; width: 46px; height: 28px; border-radius: 9999px; transition: background-color 320ms ease, box-shadow 320ms ease; }
+.switch[data-on="true"] { background-color: rgb(var(--accent)); }
+.switch-knob { position: absolute; top: 2px; bottom: 2px; border-radius: 9999px; background: #fff; box-shadow: 0 2px 5px rgb(0 0 0 / 0.28), 0 0 0 0.5px rgb(0 0 0 / 0.05); }
+.switch[data-on="true"] .switch-knob { left: 20px; right: 2px; transition: right 420ms var(--spring), left 420ms var(--spring) 70ms; }
+.switch[data-on="false"] .switch-knob { left: 2px; right: 20px; transition: left 420ms var(--spring), right 420ms var(--spring) 70ms; }
+/* Height morph for content that folds in and out (grid rows 1fr <-> 0fr animate to the real height).
+   The inner box clips while moving; its 4px side/bottom padding (cancelled by negative margins) keeps
+   input focus halos from being cut off once it is open. */
+.collapse-rows { display: grid; grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 480ms var(--glide), opacity 320ms ease 80ms; }
+.collapse-rows > * { min-height: 0; overflow: hidden; margin: 0 -4px -4px; padding: 0 4px 4px; transition: padding 480ms var(--glide), margin 480ms var(--glide); }
+.collapse-rows.is-collapsed { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 420ms var(--glide), opacity 200ms ease; }
+.collapse-rows.is-collapsed > * { padding-bottom: 0; margin-bottom: 0; transition: padding 420ms var(--glide), margin 420ms var(--glide); }
+/* Press: the knob widens toward the side it will travel to. */
+[role="switch"]:active .switch[data-on="true"] .switch-knob { left: 13px; }
+[role="switch"]:active .switch[data-on="false"] .switch-knob { right: 13px; }
+/* Progressive blur behind the floating nav: content scrolling up softens toward the top edge, like a
+   macOS toolbar. Three stacked layers, each blurrier and masked to a shorter band, plus a faint tint.
+   Phones (no backdrop blur in the light build) keep just the tint. */
+.top-blur { position: absolute; inset: 0 0 auto 0; height: 92px; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgb(3 6 38 / 0.42), rgb(3 6 38 / 0)); }
+.top-blur > i { position: absolute; inset: 0; }
+.top-blur > i:nth-child(1) { backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); mask: linear-gradient(to bottom, #000 55%, transparent 100%); -webkit-mask: linear-gradient(to bottom, #000 55%, transparent 100%); }
+.top-blur > i:nth-child(2) { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); mask: linear-gradient(to bottom, #000 35%, transparent 80%); -webkit-mask: linear-gradient(to bottom, #000 35%, transparent 80%); }
+.top-blur > i:nth-child(3) { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); mask: linear-gradient(to bottom, #000 15%, transparent 60%); -webkit-mask: linear-gradient(to bottom, #000 15%, transparent 60%); }
+@media (max-width: 767px) { .top-blur { height: 80px; } .top-blur > i { display: none; } }
 /* Source-list sidebars (feature explorer): a faint tint, like a Finder sidebar. */
 .sidebar { background: rgb(255 255 255 / 0.04); }
 textarea.input { border-radius: 18px; }
@@ -378,6 +407,7 @@ textarea.input { border-radius: 18px; }
 [role="menuitem"] { border-radius: 10px !important; }
 [role="menuitem"]:is(:hover, [data-highlighted]) { background: #0064d2 !important; color: #fff !important; box-shadow: none !important; }
 [role="menuitem"]:is(:hover, [data-highlighted]) svg { color: #fff !important; }
+[role="option"][data-active="true"] { background: #0064d2 !important; color: #fff !important; box-shadow: none !important; }
 
 
 /* Phones: the light build keeps macOS shapes on solid surfaces. */

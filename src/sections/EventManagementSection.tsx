@@ -11,6 +11,7 @@ import Page from "@/components/ui/Page";
 import Modal from "@/components/ui/Modal";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import Field from "@/components/ui/Field";
+import SwitchTrack from "@/components/ui/SwitchTrack";
 import StatCard from "@/components/ui/StatCard";
 import EmptyState from "@/components/ui/EmptyState";
 import Skeleton from "@/components/ui/Skeleton";
@@ -520,9 +521,7 @@ function Toggle({ label, hint, checked, onChange }: { label: string; hint: strin
         <span className="block text-sm font-semibold text-ink">{label}</span>
         <span className="block text-xs text-muted">{hint}</span>
       </span>
-      <span className={cn("relative h-6 w-10 shrink-0 rounded-full transition-colors", checked ? "bg-brand-500" : "switch-off")}>
-        <span className={cn("absolute top-1 h-4 w-4 rounded-full bg-white shadow transition-transform", checked ? "translate-x-5" : "translate-x-1")} />
-      </span>
+      <SwitchTrack on={checked} />
     </button>
   );
 }

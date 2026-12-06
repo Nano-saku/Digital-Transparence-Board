@@ -28,7 +28,7 @@ export function MenuItem({ className, danger, ...props }: ComponentProps<typeof 
   return (
     <M.Item
       className={cn(
-        "flex cursor-pointer select-none items-center gap-2.5 rounded-xl px-3 py-2 transition duration-150 focus:translate-x-0.5 text-sm font-medium outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:h-4 [&_svg]:w-4",
+        "flex cursor-pointer select-none items-center gap-2.5 rounded-xl px-3 py-2 transition duration-150 text-sm font-medium outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:h-4 [&_svg]:w-4",
         danger ? "text-danger focus:bg-danger/10" : "text-ink focus:bg-surface-2 [&_svg]:text-muted",
         className,
       )}
