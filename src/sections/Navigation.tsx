@@ -77,6 +77,11 @@ export default function Navigation({ currentView, onNavigate, role, onLogout, st
 
   return (
     <nav className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-4">
+      <div aria-hidden className="top-blur">
+        <i />
+        <i />
+        <i />
+      </div>
       <div ref={barRef} className="glass-chrome mx-auto flex h-14 max-w-6xl items-center gap-3 rounded-full pl-2.5 pr-2 lg:h-16 lg:px-3.5">
         <button onClick={() => go("landing")} className="flex items-center gap-2.5" aria-label="LSynC home">
           <img src="/lsc-logo.jpg" alt="" className="h-9 w-9 rounded-full object-cover ring-2 ring-white/30" />

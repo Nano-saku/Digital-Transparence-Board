@@ -25,6 +25,7 @@ import SearchInput from "@/components/ui/SearchInput";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import Skeleton, { LoadingCard } from "@/components/ui/Skeleton";
 import QrScanner from "./attendance/QrScanner";
+import EventPicker from "./attendance/EventPicker";
 import { AttendanceTable, Segmented, StatusChip, TimeFields, WholeDayPanel, type TimeParts } from "./attendance/parts";
 import { MODE_LABEL, STATUS, STATUSES, type ScanMode, type Status } from "./attendance/status";
 
@@ -373,14 +374,14 @@ export default function AttendanceManagementSection({ onBack, role }: Attendance
       ) : (
         <>
           {/* Event picker + Whole Day sessions */}
-          <section className="card space-y-5 p-5 sm:p-6">
+          <section className="card relative z-20 space-y-5 p-5 sm:p-6">
             {attendanceEvents.length === 0 ? (
               <EmptyState icon={QrCode} title="No events yet" description="Create an event that tracks attendance to start recording." />
             ) : (
               <>
                 <div>
                   <p className="label">Event</p>
-                  <Segmented label="Event" value={event ? eventId : null} onChange={setEventId} options={attendanceEvents.map((e) => ({ value: e.id, label: e.name }))} />
+                  <EventPicker events={attendanceEvents} value={event ? eventId : ""} onChange={setEventId} />
                 </div>
                 {event && <WholeDayPanel event={event} windows={sessionWindows} activeSession={activeSession} records={eventRecords} />}
               </>

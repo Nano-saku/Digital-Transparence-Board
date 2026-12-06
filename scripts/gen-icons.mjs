@@ -20,6 +20,7 @@ const ICONS = [
   ["CalendarDays", "calendar-dots", "fill", "calendar-days"],
   ["Camera", "camera", "fill", "camera"],
   ["CameraOff", "camera-slash", "fill", "camera-off"],
+  ["Check", "check", "bold", "check"],
   ["CheckCircle", "check-circle", "fill", "circle-check"],
   ["ClipboardCheck", "clipboard-text", "fill", "clipboard-check"],
   ["ClipboardList", "notepad", "fill", "clipboard-list"],

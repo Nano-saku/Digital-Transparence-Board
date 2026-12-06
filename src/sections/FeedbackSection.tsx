@@ -4,6 +4,8 @@ import { toast } from "sonner";
 import type { FeedbackItem, ViewState } from "@/types";
 import { feedbackService } from "@/services/db";
 import Field from "@/components/ui/Field";
+import SwitchTrack from "@/components/ui/SwitchTrack";
+import { cn } from "@/lib/utils";
 
 type FeedbackType = FeedbackItem["type"];
 
@@ -99,7 +101,11 @@ export default function FeedbackSection({ defaultTab }: { defaultTab: ViewState 
           <h1 className="blur-in mt-3 text-3xl font-extrabold text-white lg:text-4xl">Feedback &amp; Communication</h1>
           <p className="mt-2 max-w-md text-sm text-white/75 lg:text-base">Share your questions, concerns, or suggestions with the council.</p>
 
-          <div role="tablist" aria-label="Feedback type" className="glass seg-vertical mt-6 grid grid-cols-3 gap-1 rounded-full p-1 lg:grid-cols-1 lg:rounded-2xl lg:p-1.5">
+          <div
+            role="tablist"
+            aria-label="Feedback type"
+            className="glass seg-vertical mt-6 grid grid-cols-3 gap-1 rounded-full p-1 lg:grid-cols-1 lg:rounded-2xl lg:p-1.5"
+          >
             {(Object.keys(TABS) as FeedbackType[]).map((key) => {
               const { icon: Icon, label, subtitle } = TABS[key];
               const active = key === tab;
@@ -183,37 +189,39 @@ export default function FeedbackSection({ defaultTab }: { defaultTab: ViewState 
                 disabled={submitting}
                 className="flex w-full items-center gap-3 rounded-xl border border-line bg-surface-2 px-4 py-2.5 text-left text-sm text-muted"
               >
-                <span className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${form.isAnonymous ? "bg-brand-500" : "switch-off"}`}>
-                  <span
-                    className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${form.isAnonymous ? "translate-x-5" : "translate-x-1"}`}
-                  />
+                <SwitchTrack on={form.isAnonymous} />
+                <span key={String(form.isAnonymous)} className="flex items-center gap-3 animate-in fade-in-0 slide-in-from-bottom-1 duration-300">
+                  {form.isAnonymous ? <EyeOff className="h-4 w-4" /> : <User className="h-4 w-4" />}
+                  {form.isAnonymous ? "Submit anonymously" : "Include my information"}
                 </span>
-                {form.isAnonymous ? <EyeOff className="h-4 w-4" /> : <User className="h-4 w-4" />}
-                {form.isAnonymous ? "Submit anonymously" : "Include my information"}
               </button>
 
-              {!form.isAnonymous && (
-                <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                  <Field label="Your name">
-                    <input
-                      className="input"
-                      value={form.studentName}
-                      onChange={(e) => set({ studentName: e.target.value })}
-                      placeholder="Juan Dela Cruz"
-                      disabled={submitting}
-                    />
-                  </Field>
-                  <Field label="Student ID">
-                    <input
-                      className="input"
-                      value={form.studentId}
-                      onChange={(e) => set({ studentId: e.target.value })}
-                      placeholder="2021-00001"
-                      disabled={submitting}
-                    />
-                  </Field>
+              {/* Name + ID fold away when going anonymous: the rows collapse 1fr -> 0fr so the card
+                  glides to its new height instead of jumping. Kept mounted (inert) so typed values survive. */}
+              <div inert={form.isAnonymous} aria-hidden={form.isAnonymous} className={cn("collapse-rows !mt-0", form.isAnonymous && "is-collapsed")}>
+                <div>
+                  <div className="grid grid-cols-2 gap-3 pt-4 sm:gap-4">
+                    <Field label="Your name">
+                      <input
+                        className="input"
+                        value={form.studentName}
+                        onChange={(e) => set({ studentName: e.target.value })}
+                        placeholder="Juan Dela Cruz"
+                        disabled={submitting}
+                      />
+                    </Field>
+                    <Field label="Student ID">
+                      <input
+                        className="input"
+                        value={form.studentId}
+                        onChange={(e) => set({ studentId: e.target.value })}
+                        placeholder="2021-00001"
+                        disabled={submitting}
+                      />
+                    </Field>
+                  </div>
                 </div>
-              )}
+              </div>
 
               <button type="submit" className="btn btn-primary btn-lg w-full" disabled={submitting || !form.message.trim()}>
                 <Send className="h-4 w-4" />
